@@ -2,7 +2,7 @@
 
 import { useState } from "react"
 import { ArrowRight, Check, Minus, Plus, X } from "lucide-react"
-import { Badge, Button, Checkbox, DialogContent, Step, StepList } from "@gogetspace/baseplate"
+import { Badge, Button, Checkbox, DialogContent, Step, StepList, dotted, Dot } from "@gogetspace/baseplate"
 import { cn } from "@gogetspace/baseplate/cn"
 import { PLAN_RANK, PLAN_ROWS, planInfo, type Plan, type PlanInfo } from "@/lib/plans"
 import { ACCOUNT } from "@/lib/account/data"
@@ -125,11 +125,11 @@ export function PlanChangeDialog({
       footer={
         <div className="flex w-full flex-wrap items-center gap-x-3 gap-y-2">
           <span className="basis-full type-caption text-fg-secondary sm:flex-1 sm:basis-auto sm:type-body-sm">
-            {flow
+            {dotted(flow
               ? "Nothing to pay until you publish."
               : q.upgrade
                 ? `${money(q.dueToday)} today to ${ACCOUNT.card.brand} •••• ${ACCOUNT.card.last4}`
-                : `Nothing to pay · changes on ${when}`}
+                : `Nothing to pay · changes on ${when}`)}
           </span>
           <Button variant="secondary" className="flex-1 sm:flex-none" onClick={onCancel}>
             {q.upgrade ? "Cancel" : `Keep ${a.name}`}
@@ -145,7 +145,7 @@ export function PlanChangeDialog({
         <div className="grid grid-cols-[1.3fr_1fr_1fr] bg-subtle type-label-sm text-fg-secondary">
           <span className="px-4 py-3">What&apos;s included</span>
           <span className="px-4 py-3">
-            {a.name} <span className="text-fg-tertiary">· now</span>
+            {a.name} <span className="text-fg-tertiary"><Dot />Now</span>
           </span>
           <span className="flex items-center gap-1 px-4 py-3 text-fg-primary">
             <ArrowRight className="size-3.5" /> {b.name}

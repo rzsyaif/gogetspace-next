@@ -29,6 +29,9 @@ import {
   TabsList,
   TabsTrigger,
   Textarea,
+  Dot,
+  capFirst,
+  dotted,
 } from "@gogetspace/baseplate"
 import { DetailCard, PanelEmpty, PanelHeader, PanelPage, PanelSection } from "@/components/account/panel"
 import { planInfo } from "@/lib/plans"
@@ -37,6 +40,7 @@ import { adminActions, minutesSince, showToast, useAdmin } from "@/lib/admin/sto
 import { ClientCell, ClientStatusBadge, FilterBar, PaymentBadge, PlanBadge, ReasonDialog, SiteCell, SiteStatusBadge, SubStatusBadge } from "./common"
 import { PaymentActions } from "./billing"
 import { SiteActions } from "./sites"
+import type { ReactNode } from "react"
 
 type Filter = "all" | "paying" | "free" | "attention"
 type Sort = "newest" | "mrr" | "active"
@@ -198,7 +202,7 @@ export function ClientDetail({ id }: { id: string }) {
             <ClientStatusBadge client={client} />
           </div>
           <p className="type-body-sm text-fg-secondary">
-            {client.email} · {client.phone} · {client.city}, {client.country}
+            {client.email}<Dot />{capFirst(client.phone)}<Dot />{capFirst(client.city)}, {client.country}
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
@@ -257,11 +261,11 @@ export function ClientDetail({ id }: { id: string }) {
 
       <Tabs value={tab} onValueChange={(v) => setTab(v as Tab)} className="flex flex-col gap-4">
         <TabsList className="max-w-full overflow-x-auto [&>*]:shrink-0">
-          <TabsTrigger value="sites">Websites · {sites.length}</TabsTrigger>
+          <TabsTrigger value="sites">Websites<Dot />{sites.length}</TabsTrigger>
           <TabsTrigger value="billing">Billing</TabsTrigger>
-          <TabsTrigger value="domains">Domains · {domains.length}</TabsTrigger>
+          <TabsTrigger value="domains">Domains<Dot />{domains.length}</TabsTrigger>
           <TabsTrigger value="activity">Activity</TabsTrigger>
-          <TabsTrigger value="notes">Notes · {notes.length}</TabsTrigger>
+          <TabsTrigger value="notes">Notes<Dot />{notes.length}</TabsTrigger>
         </TabsList>
 
         <TabsContent value="sites" className="flex flex-col gap-4">
@@ -279,18 +283,18 @@ export function ClientDetail({ id }: { id: string }) {
                 </div>
                 <dl className="grid grid-cols-2 gap-4 sm:grid-cols-4">
                   <Stat label="Pages built" value={String(site.pages)} />
-                  <Stat label="Visitors · 30 days" value={site.status === "live" ? site.visitors30.toLocaleString("en") : "—"} />
-                  <Stat label="Enquiries · 30 days" value={site.status === "live" ? String(site.enquiries30) : "—"} />
-                  <Stat label="Generations" value={`${site.generations}${site.failedGenerations ? ` · ${site.failedGenerations} failed` : ""}`} warn={site.failedGenerations > 0} />
+                  <Stat label={dotted("Visitors · 30 days")} value={site.status === "live" ? site.visitors30.toLocaleString("en") : "—"} />
+                  <Stat label={dotted("Enquiries · 30 days")} value={site.status === "live" ? String(site.enquiries30) : "—"} />
+                  <Stat label="Generations" value={dotted(`${site.generations}${site.failedGenerations ? ` · ${site.failedGenerations} failed` : ""}`)} warn={site.failedGenerations > 0} />
                 </dl>
                 <ProgressBar
                   value={(site.credits / allowance) * 100}
                   ariaLabel="Credits used this month"
                   label={
                     <span>
-                      Credits this month · {site.credits} of {allowance}
+                      Credits this month<Dot />{site.credits} of {allowance}
                       {site.bonusCredits > 0 && <span className="text-fg-tertiary"> (incl. {site.bonusCredits} granted)</span>}
-                      {site.credits > allowance && <span className="text-status-error-text"> · over allowance</span>}
+                      {site.credits > allowance && <span className="text-status-error-text"><Dot />Over allowance</span>}
                     </span>
                   }
                 />
@@ -310,7 +314,7 @@ export function ClientDetail({ id }: { id: string }) {
                     <span className="flex min-w-0 flex-1 flex-col">
                       <span className="truncate type-label-md text-fg-primary">{s.sites.find((x) => x.id === sub.siteId)?.name}</span>
                       <span className="type-caption text-fg-tertiary">
-                        {planInfo(sub.plan).name} · {usd(planInfo(sub.plan).price)}/mo · since {fmtDate(sub.startedAgo)} ·{" "}
+                        {planInfo(sub.plan).name}<Dot />{usd(planInfo(sub.plan).price)}/mo<Dot />Since {fmtDate(sub.startedAgo)}<Dot />{" "}
                         {sub.status === "canceled" ? `ends in ${sub.renewsIn} days` : sub.renewsIn < 0 ? `overdue ${-sub.renewsIn} days` : `renews in ${sub.renewsIn} days`}
                       </span>
                     </span>
@@ -341,7 +345,7 @@ export function ClientDetail({ id }: { id: string }) {
                       <span>{p.description}</span>
                       <span className="type-caption text-fg-tertiary">
                         {p.id}
-                        {p.failure && ` · ${p.failure}`}
+                        {dotted(p.failure && ` · ${p.failure}`)}
                       </span>
                     </span>
                   </TableCell>
@@ -370,7 +374,7 @@ export function ClientDetail({ id }: { id: string }) {
                     label={d.source === "GoGetSpace" ? "Bought through GoGetSpace" : "Connected from elsewhere"}
                     value={d.name}
                     trailing={<Badge tone={DOMAIN_HEALTH[d.health].tone}>{DOMAIN_HEALTH[d.health].label}</Badge>}
-                    meta={`${d.siteId ? `On ${s.sites.find((x) => x.id === d.siteId)?.name}` : "Not used on a website"} · ${d.source === "GoGetSpace" ? `${d.autoRenew ? "renews" : "expires"} in ${d.expiresIn} days` : "registrar elsewhere"}`}
+                    meta={dotted(`${d.siteId ? `On ${s.sites.find((x) => x.id === d.siteId)?.name}` : "Not used on a website"} · ${d.source === "GoGetSpace" ? `${d.autoRenew ? "renews" : "expires"} in ${d.expiresIn} days` : "registrar elsewhere"}`)}
                   >
                     <Button asChild size="sm" variant="link" className="mt-1 self-start">
                       <Link href={`/admin/domains?q=${encodeURIComponent(d.name)}`}>Manage in Domains</Link>
@@ -391,11 +395,11 @@ export function ClientDetail({ id }: { id: string }) {
                 {activity.map((a) => (
                   <li key={a.id} className="flex flex-col">
                     <span className="type-label-md text-fg-primary">
-                      {a.action} · {a.target}
+                      {a.action}<Dot />{capFirst(a.target)}
                     </span>
                     <span className="type-caption text-fg-tertiary">
-                      {a.actor} · {minutesLabel(minutesSince(a))}
-                      {a.detail && ` · ${a.detail}`}
+                      {a.actor}<Dot />{capFirst(minutesLabel(minutesSince(a)))}
+                      {dotted(a.detail && ` · ${a.detail}`)}
                     </span>
                   </li>
                 ))}
@@ -412,7 +416,7 @@ export function ClientDetail({ id }: { id: string }) {
                     <span className="flex min-w-0 flex-1 flex-col">
                       <span className="truncate type-label-md text-fg-primary">{e.template}</span>
                       <span className="type-caption text-fg-tertiary">
-                        {e.to} · {minutesLabel(e.minutesAgo)}
+                        {e.to}<Dot />{capFirst(minutesLabel(e.minutesAgo))}
                       </span>
                     </span>
                     <Badge tone={e.status === "bounced" ? "error" : e.status === "opened" ? "success" : "neutral"}>{e.status === "bounced" ? "Bounced" : e.status === "opened" ? "Opened" : "Delivered"}</Badge>
@@ -482,7 +486,7 @@ export function ClientDetail({ id }: { id: string }) {
   )
 }
 
-function Stat({ label, value, warn }: { label: string; value: string; warn?: boolean }) {
+function Stat({ label, value, warn }: { label: ReactNode; value: ReactNode; warn?: boolean }) {
   return (
     <div className="flex flex-col gap-0.5">
       <dt className="type-caption text-fg-tertiary">{label}</dt>
@@ -514,7 +518,7 @@ function Notes({ clientId, notes }: { clientId: Client["id"]; notes: { text: str
           <li key={i} className="flex flex-col gap-1 rounded-md bg-subtle p-4">
             <p className="type-body-sm text-fg-primary">{n.text}</p>
             <p className="type-caption text-fg-tertiary">
-              {n.by === ME.name ? "You" : n.by} · {n.at ? minutesLabel(minutesSince({ at: n.at })) : "Last week"}
+              {n.by === ME.name ? "You" : n.by}<Dot />{capFirst(n.at ? minutesLabel(minutesSince({ at: n.at })) : "Last week")}
             </p>
           </li>
         ))}

@@ -3,7 +3,7 @@
 import { useState } from "react"
 import { AnimatePresence, motion } from "motion/react"
 import { FlaskConical, RotateCcw, X } from "lucide-react"
-import { Button, IconButton, SegmentedControl } from "@gogetspace/baseplate"
+import { Button, IconButton, SegmentedControl, Dot, capFirst } from "@gogetspace/baseplate"
 import { cn } from "@gogetspace/baseplate/cn"
 import { DEFAULT_PROMPT, SCENARIOS, type JumpTarget, type Scenario } from "@/lib/generation/state"
 import { useGen } from "./gen-provider"
@@ -81,7 +81,7 @@ export function ScenarioPanel() {
               ] as const
             ).map(([name, prompts]) => (
               <section key={name} className="flex flex-col gap-2">
-                <p className="type-label-sm text-fg-tertiary">PROMPT · {name} PLAYBOOK EVALS</p>
+                <p className="type-label-sm text-fg-tertiary">PROMPT<Dot />{capFirst(name)} PLAYBOOK EVALS</p>
                 <div className="flex flex-wrap gap-1.5">
                   {prompts.map((d) => (
                     <button

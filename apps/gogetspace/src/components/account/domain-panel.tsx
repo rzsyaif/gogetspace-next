@@ -4,7 +4,7 @@ import { useState } from "react"
 import Link from "next/link"
 import { CircleCheck, Globe, Link2, ShoppingCart } from "lucide-react"
 import { ConnectDomainDialog } from "./connect-domain"
-import { Alert, Badge, Button, RadioCard } from "@gogetspace/baseplate"
+import { Alert, Badge, Button, RadioCard, dotted } from "@gogetspace/baseplate"
 import { planInfo } from "@/lib/plans"
 import { accountActions, useAccountState } from "@/lib/account/store"
 import { useEditorSite } from "@/components/generate/editor-site"
@@ -78,7 +78,7 @@ export function DomainPanel({ onOpenPlan }: { onOpenPlan: () => void }) {
                   checked={picked === d.name}
                   onChange={() => setChoice(d.name)}
                   title={d.name}
-                  description={`Unused · ${d.autoRenew ? "renews" : "expires"} ${d.expires}`}
+                  description={dotted(`Unused · ${d.autoRenew ? "renews" : "expires"} ${d.expires}`)}
                 />
               ))}
               <Button leadingIcon={<CircleCheck />} onClick={() => connect(picked, true)} disabled={!picked}>

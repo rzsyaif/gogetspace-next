@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react"
 import { ArrowLeft, Check, CircleCheck, Clock, ExternalLink, Globe, Loader, ShieldCheck } from "lucide-react"
-import { Alert, Badge, Button, CopyField, Dialog, DialogContent, Field, Input, Select, Stepper, copyText } from "@gogetspace/baseplate"
+import { Alert, Badge, Button, CopyField, Dialog, DialogContent, Field, Input, Select, Stepper, copyText, Dot, capFirst } from "@gogetspace/baseplate"
 import { cn } from "@gogetspace/baseplate/cn"
 
 /** where people usually buy domains in Malaysia, Singapore and Indonesia, and where each keeps its DNS settings */
@@ -311,7 +311,7 @@ function ConnectFlow({
                   </span>
                   <span className="flex min-w-0 flex-1 flex-col">
                     <span className="type-label-md text-fg-primary">
-                      {r.type} · {r.host === "@" ? dns.domain : `${r.host}.${dns.domain}`}
+                      {r.type}<Dot />{capFirst(r.host === "@" ? dns.domain : `${r.host}.${dns.domain}`)}
                     </span>
                     <span className="truncate type-caption text-fg-tertiary">
                       {check === "checking" ? "Checking…" : found ? `Points to ${r.value}` : `Not found yet — still points to the old host`}

@@ -4,6 +4,7 @@ import { useEffect, useState } from "react"
 import { Bell, CalendarCheck, CalendarClock, Check, Mail } from "lucide-react"
 import { cn } from "@gogetspace/baseplate/cn"
 import type { Showcase } from "@/lib/playbooks/module-showcase"
+import { dotted, Dot, capFirst } from "@gogetspace/baseplate"
 
 /**
  * Appointments (and Consultations), both sides in one low-fidelity loop: a patient's phone on the website, and the
@@ -171,7 +172,7 @@ export function BookingFlowPreview({ sc, who = "patients" }: { sc: Showcase; who
               <div className="flex h-5 shrink-0 items-center gap-2 border-b border-neutral-200 px-2.5">
                 <span className="text-[8px] text-neutral-500 tabular-nums">
                   <b className="font-semibold text-neutral-800">{booked ? 9 : 8} booked</b>
-                  {booked && !confirmed && " · 1 waiting"}
+                  {dotted(booked && !confirmed && " · 1 waiting")}
                 </span>
                 <span className="ml-auto flex items-center gap-1.5 text-[7px] text-neutral-500 max-[420px]:hidden">
                   <span className="size-1.5 rounded-sm border border-neutral-300" /> Available
@@ -242,7 +243,7 @@ export function BookingFlowPreview({ sc, who = "patients" }: { sc: Showcase; who
                   {f === 4 && (
                     <div className="absolute z-20 flex w-[50%] flex-col gap-1 rounded-lg border border-neutral-200 bg-white p-2 shadow-lg transition-[opacity,scale] duration-200 ease-out starting:scale-95 starting:opacity-0" style={{ left: "18%", top: "33%" }}>
                       <span className="text-[9px] font-semibold text-neutral-900">{me.name}</span>
-                      <span className="text-[8px] text-neutral-500">Wed · 2:30pm · {me.what}</span>
+                      <span className="text-[8px] text-neutral-500">Wed<Dot className="mx-0.5 size-1" />2:30pm<Dot className="mx-0.5 size-1" />{capFirst(me.what)}</span>
                       <span className="rounded bg-yellow-50 px-1 py-0.5 text-[7px] text-yellow-900">Waiting for you to confirm</span>
                       <span className="mt-0.5 flex gap-1">
                         <span className="h-4 flex-1 rounded border border-neutral-200" />
@@ -257,7 +258,7 @@ export function BookingFlowPreview({ sc, who = "patients" }: { sc: Showcase; who
 
                   {toast && (
                     <span key={f} className="absolute bottom-1.5 left-1/2 z-30 flex -translate-x-1/2 items-center gap-1 rounded-full bg-neutral-900 px-2 py-1 text-[8px] whitespace-nowrap text-white shadow-lg transition-[opacity,translate] duration-300 ease-out starting:translate-y-1 starting:opacity-0">
-                      {toast.icon} {toast.text}
+                      {toast.icon} {dotted(toast.text)}
                     </span>
                   )}
                 </div>
@@ -304,7 +305,7 @@ export function BookingFlowPreview({ sc, who = "patients" }: { sc: Showcase; who
                 </span>
                 <span className="text-[8.5px] leading-tight font-semibold text-neutral-900">{confirmed ? "You're booked" : "Request sent"}</span>
                 <span className="text-[7px] leading-tight text-neutral-500">
-                  {moved ? "Thu · 3:00pm" : `${slot.replace(" ", " · ")}pm`}
+                  {dotted(moved ? "Thu · 3:00pm" : `${slot.replace(" ", " · ")}pm`)}
                   <br />
                   {me.what}
                 </span>

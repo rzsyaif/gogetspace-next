@@ -2,7 +2,7 @@
 
 import { useState, type ReactNode } from "react"
 import { ArrowUpRight } from "lucide-react"
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger, Button, CopyField, Select, Switch } from "@gogetspace/baseplate"
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger, Button, CopyField, Select, Switch, dotted } from "@gogetspace/baseplate"
 import { HOURS_PRESETS, describeTypes, describeWeek, type AppointmentSettings, type ReminderSettings, type WeekHours } from "@gogetspace/modules"
 import { TypesEditor, typesValid } from "./types-editor"
 import { WeekEditor, weekValid } from "./week-editor"
@@ -75,7 +75,7 @@ function Section({
         <span className="flex min-w-0 flex-col gap-0.5">
           <span className="type-label-lg text-fg-primary">{title}</span>
           <span className="type-body-sm font-normal text-fg-secondary">
-            {dirty ? <span className="text-status-warning-text">Unsaved changes</span> : summary}
+            {dirty ? <span className="text-status-warning-text">Unsaved changes</span> : dotted(summary)}
           </span>
         </span>
       </AccordionTrigger>

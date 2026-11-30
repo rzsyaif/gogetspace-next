@@ -2,7 +2,7 @@
 
 import { useState, type ReactNode } from "react"
 import Link from "next/link"
-import { Avatar, Badge, Button, Dialog, DialogContent, Field, Input, Textarea } from "@gogetspace/baseplate"
+import { Avatar, Badge, Button, Dialog, DialogContent, Field, Input, Textarea, dotted } from "@gogetspace/baseplate"
 import { cn } from "@gogetspace/baseplate/cn"
 import { planInfo, type Plan } from "@/lib/plans"
 import type { AdminSite, Client, PaymentStatus, SubStatus } from "@/lib/admin/data"
@@ -213,7 +213,7 @@ function ReasonBody({
       }
     >
       {children}
-      <Field label={reasonLabel} helper={optionalReason ? "Optional · saved to the audit log" : "Saved to the audit log"}>
+      <Field label={reasonLabel} helper={dotted(optionalReason ? "Optional · saved to the audit log" : "Saved to the audit log")}>
         <Textarea rows={3} value={reason} onChange={(e) => setReason(e.target.value)} placeholder={reasonPlaceholder} />
       </Field>
       {confirmText && (

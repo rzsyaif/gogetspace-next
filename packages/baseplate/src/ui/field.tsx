@@ -3,6 +3,7 @@
 import { createContext, forwardRef, useContext, useId, type InputHTMLAttributes, type ReactNode, type TextareaHTMLAttributes } from "react"
 import { AlertCircle } from "lucide-react"
 import { cn } from "../cn"
+import { dotted } from "./dot"
 
 interface FieldCtx {
   id: string
@@ -41,7 +42,7 @@ export function Field({
         {message && (
           <p id={helpId} className={cn("flex items-center gap-1.5 type-body-sm", error ? "text-status-error-text" : "text-fg-secondary")}>
             {error && <AlertCircle aria-hidden className="size-4 shrink-0" />}
-            {message}
+            {dotted(message)}
           </p>
         )}
       </div>

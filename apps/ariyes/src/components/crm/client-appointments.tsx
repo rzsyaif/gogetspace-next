@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react"
 import Link from "next/link"
 import { ArrowUpRight, CalendarPlus } from "lucide-react"
-import { Button, Dialog, DialogContent, Select } from "@gogetspace/baseplate"
+import { Button, Dialog, DialogContent, Select, dotted, Dot, capFirst } from "@gogetspace/baseplate"
 import { formatLength, formatTime, type AppointmentSettings, type Booking, type CrmClient } from "@gogetspace/modules"
 import { appointmentDefaults } from "@gogetspace/modules/mock"
 import { cn } from "@gogetspace/baseplate/cn"
@@ -86,7 +86,7 @@ function BookDialog({ client, open, onOpenChange }: { client: CrmClient; open: b
             <div className="flex flex-col gap-4">
               <label className="flex flex-col gap-1.5">
                 <span className="type-label-md text-fg-primary">What</span>
-                <Select ariaLabel="What" value={type?.id ?? ""} onValueChange={setTypeId} options={types.map((t) => ({ value: t.id, label: `${t.name} · ${formatLength(t.minutes)}` }))} />
+                <Select ariaLabel="What" value={type?.id ?? ""} onValueChange={setTypeId} options={types.map((t) => ({ value: t.id, label: dotted(`${t.name} · ${formatLength(t.minutes)}`) }))} />
               </label>
               <label className="flex flex-col gap-1.5">
                 <span className="type-label-md text-fg-primary">Day</span>
@@ -151,7 +151,7 @@ export function ClientAppointments({ client }: { client: CrmClient }) {
               <span className="flex min-w-0 flex-1 flex-col">
                 <span className="truncate type-label-md text-fg-primary">{b.type}</span>
                 <span className="truncate type-body-sm text-fg-secondary">
-                  {fmt(b.date, { weekday: "short" })} {formatTime(b.start)} · {b.status === "pending" ? <span className="text-status-warning-text">Waiting for you to confirm</span> : "Confirmed"}
+                  {fmt(b.date, { weekday: "short" })} {formatTime(b.start)}<Dot />{capFirst(b.status === "pending" ? <span className="text-status-warning-text">Waiting for you to confirm</span> : "Confirmed")}
                 </span>
               </span>
             </li>

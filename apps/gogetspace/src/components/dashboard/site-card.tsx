@@ -3,7 +3,7 @@
 import Link from "next/link"
 import { ariyesUrl } from "@/lib/ariyes"
 import { ExternalLink, NotebookPen } from "lucide-react"
-import { Badge, Button, Card, Tooltip } from "@gogetspace/baseplate"
+import { Badge, Button, Card, Tooltip, Dot, dotted } from "@gogetspace/baseplate"
 import { HeroPreview } from "@/components/bakti-site/hero-preview"
 import { DentalHeroPreview } from "@/components/dental-site/hero-preview"
 import { dentalConfigOf, sitePreviewUrl } from "@/lib/account/preview"
@@ -51,11 +51,11 @@ export function SiteCard({ site, newEnquiries }: { site: Site; newEnquiries: num
               </a>
             </Button>
           ) : (
-            <p className="type-body-sm text-fg-tertiary">{site.freeDomain} · not published</p>
+            <p className="type-body-sm text-fg-tertiary">{site.freeDomain}<Dot />Not published</p>
           )}
           <p className="type-body-sm text-fg-secondary">
             Last edited {site.lastEdited}
-            {live && ` · ${week.toLocaleString("en")} visitors this week`}
+            {dotted(live && ` · ${week.toLocaleString("en")} visitors this week`)}
           </p>
           {newEnquiries > 0 && (
             <Button asChild variant="link" size="sm" className="self-start type-body-sm">

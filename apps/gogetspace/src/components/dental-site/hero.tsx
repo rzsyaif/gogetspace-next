@@ -4,6 +4,7 @@ import { cn } from "@gogetspace/baseplate/cn"
 import type { SiteTheme } from "@/lib/bakti/themes"
 import { RAHMA } from "@/lib/playbooks/dentist-plan"
 import type { DentalConfig } from "@/lib/playbooks/site-config"
+import { Dot, dotted } from "@gogetspace/baseplate"
 
 const HEADLINE: Record<string, string> = {
   general: "Gentle, unhurried dental care for the whole family",
@@ -45,7 +46,7 @@ export function DentalHero({ c, theme, cta, secondary, compact }: { c: DentalCon
   return (
     <div className={cn("grid items-center gap-10 py-12 @3xl:py-20", centered ? "justify-items-center text-center" : "@3xl:grid-cols-[1.1fr_1fr] @3xl:gap-14")}>
       <div className={cn("flex flex-col gap-5", centered && "max-w-3xl items-center")}>
-        <p className="text-[12px] font-semibold tracking-[0.08em] text-(--s-primary) uppercase">{copy.eyebrow}</p>
+        <p className="text-[12px] font-semibold tracking-[0.08em] text-(--s-primary) uppercase">{dotted(copy.eyebrow)}</p>
         <h1 className="text-[36px] leading-[1.06] tracking-tight text-balance @3xl:text-[56px]" style={{ fontFamily: "var(--s-heading)", fontWeight: theme.headingWeight }}>
           {copy.title}
         </h1>
@@ -92,7 +93,7 @@ function HeroCard({ c, wide }: { c: DentalConfig; wide?: boolean }) {
               ))}
             </div>
             <p className="flex items-center gap-2 rounded-(--s-radius) bg-(--s-tint) px-3 py-2 text-[13px]">
-              <CalendarCheck className="size-4 shrink-0 text-(--s-primary)" /> Confirmed instantly · reminder the day before
+              <CalendarCheck className="size-4 shrink-0 text-(--s-primary)" /> Confirmed instantly<Dot />Reminder the day before
             </p>
           </>
         ) : (

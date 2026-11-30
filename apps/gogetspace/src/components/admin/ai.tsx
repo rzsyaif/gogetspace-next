@@ -2,7 +2,7 @@
 
 import { useState } from "react"
 import Link from "next/link"
-import { Badge, Button, SegmentedControl, Select, Table, TableBody, TableCell, TableHead, TableHeaderCell, TableRow } from "@gogetspace/baseplate"
+import { Badge, Button, SegmentedControl, Select, Table, TableBody, TableCell, TableHead, TableHeaderCell, TableRow, Dot, dotted } from "@gogetspace/baseplate"
 import { AreaChart, BarList, StatTile } from "@/components/account/charts"
 import { PanelHeader, PanelPage, PanelSection } from "@/components/account/panel"
 import { PLANS, planInfo } from "@/lib/plans"
@@ -123,7 +123,7 @@ export function AIUsagePage() {
             <tr>
               <TableHeaderCell>ID</TableHeaderCell>
               <TableHeaderCell>Website</TableHeaderCell>
-              <TableHeaderCell>Step · model</TableHeaderCell>
+              <TableHeaderCell>Step<Dot />Model</TableHeaderCell>
               <TableHeaderCell align="right">Tokens</TableHeaderCell>
               <TableHeaderCell align="right">Cost</TableHeaderCell>
               <TableHeaderCell align="right">Time</TableHeaderCell>
@@ -224,7 +224,7 @@ function CostPerRun({ routing, modelName }: { routing: Record<AIStep, string>; m
                         adminActions.setRouting(s.id, v, { step: s.label, from: modelName(routing[s.id]), to: modelName(v) })
                         showToast(`${s.label} now uses ${modelName(v)} · ${exact(stepCost(s, v))} per run`)
                       }}
-                      options={AI_MODELS.filter((m) => m.kind === s.kind).map((m) => ({ value: m.id, label: `${m.name} · ${exact(stepCost(s, m.id))}` }))}
+                      options={AI_MODELS.filter((m) => m.kind === s.kind).map((m) => ({ value: m.id, label: dotted(`${m.name} · ${exact(stepCost(s, m.id))}`) }))}
                       className="h-10"
                     />
                   </TableCell>
@@ -299,9 +299,9 @@ function CostPerRun({ routing, modelName }: { routing: Record<AIStep, string>; m
               <div key={m.id} className="flex flex-col">
                 <span className="flex items-baseline justify-between gap-3">
                   <dt className="type-label-md text-fg-primary">{m.name}</dt>
-                  <dd className="type-body-sm text-fg-primary tabular-nums">{m.kind === "image" ? `${exact(m.perImage ?? 0)} / image` : `${price(m.input)} in · ${price(m.output)} out`}</dd>
+                  <dd className="type-body-sm text-fg-primary tabular-nums">{dotted(m.kind === "image" ? `${exact(m.perImage ?? 0)} / image` : `${price(m.input)} in · ${price(m.output)} out`)}</dd>
                 </span>
-                <span className="type-caption text-fg-tertiary">{m.kind === "image" ? m.source : "per million tokens · prompts up to 100K tokens"}</span>
+                <span className="type-caption text-fg-tertiary">{dotted(m.kind === "image" ? m.source : "per million tokens · prompts up to 100K tokens")}</span>
               </div>
             ))}
           </dl>

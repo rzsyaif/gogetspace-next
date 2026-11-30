@@ -2,13 +2,14 @@
 
 import Link from "next/link"
 import { CreditCard, Globe2, MessageSquareWarning, ShieldX, Sparkles, Timer, Zap } from "lucide-react"
-import { Button, Table, TableBody, TableCell, TableHead, TableHeaderCell, TableRow } from "@gogetspace/baseplate"
+import { Button, Table, TableBody, TableCell, TableHead, TableHeaderCell, TableRow, dotted } from "@gogetspace/baseplate"
 import { AreaChart, BarList, StatTile } from "@/components/account/charts"
 import { PanelHeader, PanelPage, PanelSection } from "@/components/account/panel"
 import { PLANS, planInfo } from "@/lib/plans"
 import { AI_DAILY, SERVICES, clientGrowth, costPerGeneration, generationsIn, mrrHistory, mrrOf, relDays, usd } from "@/lib/admin/data"
 import { useAdmin } from "@/lib/admin/store"
 import { AttentionRow, ClientCell, ClientStatusBadge, PlanBadge } from "./common"
+import type { ReactNode } from "react"
 
 /** The first screen: revenue, growth, AI cost, and what needs someone today. */
 export function AdminOverview() {
@@ -40,13 +41,13 @@ export function AdminOverview() {
 
   return (
     <PanelPage>
-      <PanelHeader title="Overview" description={`Thursday, 29 October · ${clients.length} clients · ${sites.length} websites`} />
+      <PanelHeader title="Overview" description={dotted(`Thursday, 29 October · ${clients.length} clients · ${sites.length} websites`)} />
 
       <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">
         <StatTile label="Monthly recurring revenue" value={usd(mrr)} delta={lastMonth ? mrr / lastMonth - 1 : null} />
         <StatTile label="Paying websites" value={String(paying)} delta={null} />
-        <StatTile label="New clients · 30 days" value={String(signups30)} delta={signupsPrev ? signups30 / signupsPrev - 1 : null} />
-        <StatTile label="AI cost · 30 days" value={usd(aiCost)} delta={aiCost / aiPrev - 1} upIsGood={false} />
+        <StatTile label={dotted("New clients · 30 days")} value={String(signups30)} delta={signupsPrev ? signups30 / signupsPrev - 1 : null} />
+        <StatTile label={dotted("AI cost · 30 days")} value={usd(aiCost)} delta={aiCost / aiPrev - 1} upIsGood={false} />
       </div>
 
       <div className="grid gap-6 xl:grid-cols-3">
@@ -57,7 +58,7 @@ export function AdminOverview() {
                 tone="error"
                 icon={<CreditCard />}
                 title={`${failed.length} failed ${failed.length === 1 ? "payment" : "payments"}`}
-                text={failed.map((p) => `${clientOf(p.clientId).name} · ${usd(p.amount)} · ${p.failure}`).join("  ·  ")}
+                text={dotted(failed.map((p) => `${clientOf(p.clientId).name} · ${usd(p.amount)} · ${p.failure}`).join("  ·  "))}
                 href="/admin/billing?tab=failed"
                 action="Review"
               />
@@ -66,20 +67,20 @@ export function AdminOverview() {
               <AttentionRow
                 tone="error"
                 icon={<MessageSquareWarning />}
-                title={`${recentBad.length} “Bad” ${recentBad.length === 1 ? "rating" : "ratings"} after a first build · 14 days`}
-                text={recentBad.map((f) => `${f.siteName}: ${f.tags.join(", ")}`).join("  ·  ")}
+                title={dotted(`${recentBad.length} “Bad” ${recentBad.length === 1 ? "rating" : "ratings"} after a first build · 14 days`)}
+                text={dotted(recentBad.map((f) => `${f.siteName}: ${f.tags.join(", ")}`).join("  ·  "))}
                 href="/admin/feedback?rating=bad"
                 action="Read"
               />
             )}
             {dnsStuck.length > 0 && (
-              <AttentionRow icon={<Timer />} title={`${dnsStuck.length} domains waiting for DNS over 2 days`} text={dnsStuck.map((d) => `${d.name} · ${d.waitingHours} h`).join(" · ")} href="/admin/domains?filter=pending_dns" action="Help" />
+              <AttentionRow icon={<Timer />} title={`${dnsStuck.length} domains waiting for DNS over 2 days`} text={dotted(dnsStuck.map((d) => `${d.name} · ${d.waitingHours} h`).join(" · "))} href="/admin/domains?filter=pending_dns" action="Help" />
             )}
             {ssl.length + expiring.length > 0 && (
               <AttentionRow
                 icon={<ShieldX />}
-                title={[ssl.length && `${ssl.length} SSL error`, expiring.length && `${expiring.length} expiring without auto-renew`].filter(Boolean).join(" · ")}
-                text={[...ssl, ...expiring].map((d) => d.name).join(" · ")}
+                title={dotted([ssl.length && `${ssl.length} SSL error`, expiring.length && `${expiring.length} expiring without auto-renew`].filter(Boolean).join(" · "))}
+                text={dotted([...ssl, ...expiring].map((d) => d.name).join(" · "))}
                 href="/admin/domains?filter=issues"
                 action="Fix"
               />
@@ -88,7 +89,7 @@ export function AdminOverview() {
               <AttentionRow
                 icon={<Zap />}
                 title={`${overAllowance.length} websites over their credit allowance`}
-                text={overAllowance.map((s) => `${s.name} · ${s.credits}/${planInfo(s.plan).credits}`).join(" · ")}
+                text={dotted(overAllowance.map((s) => `${s.name} · ${s.credits}/${planInfo(s.plan).credits}`).join(" · "))}
                 href="/admin/ai#top-spenders"
                 action="Check"
               />
@@ -101,10 +102,10 @@ export function AdminOverview() {
 
         <PanelSection title="Platform">
           <dl className="grid grid-cols-2 gap-4">
-            <Metric label="Generation success · 7 days" value={`${(success * 100).toFixed(1)}%`} />
+            <Metric label={dotted("Generation success · 7 days")} value={`${(success * 100).toFixed(1)}%`} />
             <Metric label="Cost per generation" value={usd(perGen, true)} />
             <Metric label="AI cost vs revenue" value={`${Math.round((aiCost / Math.max(1, mrr)) * 100)}%`} />
-            <Metric label="Rated Good · 30 days" value={`${Math.round(goodShare * 100)}%`} />
+            <Metric label={dotted("Rated Good · 30 days")} value={`${Math.round(goodShare * 100)}%`} />
           </dl>
           <Button asChild variant="link" className="self-start">
             <Link href="/admin/ai">Open AI usage</Link>
@@ -113,10 +114,10 @@ export function AdminOverview() {
       </div>
 
       <div className="grid gap-6 xl:grid-cols-2">
-        <PanelSection title="MRR · last 12 months">
+        <PanelSection title={dotted("MRR · last 12 months")}>
           <AreaChart points={history} label="Monthly recurring revenue" unit="USD" height={220} />
         </PanelSection>
-        <PanelSection title="Clients · last 26 weeks">
+        <PanelSection title={dotted("Clients · last 26 weeks")}>
           <AreaChart points={clientGrowth(clients)} label="Total clients" unit="clients" height={220} />
         </PanelSection>
       </div>
@@ -171,7 +172,7 @@ export function AdminOverview() {
   )
 }
 
-export function Metric({ label, value, tone }: { label: string; value: string; tone?: "error" | "warning" }) {
+export function Metric({ label, value, tone }: { label: ReactNode; value: string; tone?: "error" | "warning" }) {
   return (
     <div className="flex flex-col gap-0.5">
       <dt className="type-caption text-fg-tertiary">{label}</dt>

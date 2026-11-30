@@ -2,7 +2,7 @@
 
 import { useState } from "react"
 import { Archive, ArrowLeft, Check, Inbox, Mail, MessageCircle, Phone } from "lucide-react"
-import { Badge, Button, IconButton, SegmentedControl, Select } from "@gogetspace/baseplate"
+import { Badge, Button, IconButton, SegmentedControl, Select, dotted, Dot, capFirst } from "@gogetspace/baseplate"
 import { cn } from "@gogetspace/baseplate/cn"
 import { ENQUIRIES, type Enquiry, type EnquiryStatus } from "@/lib/account/data"
 import { accountActions, useAccountState } from "@/lib/account/store"
@@ -72,7 +72,7 @@ export function EnquiriesPanel({ siteId, live = true }: { siteId?: string; live?
         }}
         options={[
           { value: "all", label: "All" },
-          { value: "new", label: unread ? `New · ${unread}` : "New" },
+          { value: "new", label: dotted(unread ? `New · ${unread}` : "New") },
           { value: "archived", label: "Archived" },
         ]}
       />
@@ -130,8 +130,8 @@ function Message({ e, status, siteName, onBack, className }: { e: Enquiry; statu
         <div className="flex min-w-0 flex-1 flex-col gap-1">
           <h2 className="type-h5 text-fg-primary">{e.name}</h2>
           <p className="type-body-sm text-fg-secondary">
-            {e.kind} · from {e.page}
-            {siteName && ` · ${siteName}`} · {e.received}
+            {e.kind}<Dot />From {e.page}
+            {dotted(siteName && ` · ${siteName}`)}<Dot />{capFirst(e.received)}
           </p>
         </div>
         {status === "replied" && <Badge tone="success">Replied</Badge>}

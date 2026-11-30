@@ -5,6 +5,7 @@ import type { SiteTheme } from "@/lib/bakti/themes"
 import { jurisdictionOf } from "@/lib/playbooks/lawyer"
 import { LAW_DEMO } from "@/lib/playbooks/lawyer-plan"
 import { siteAreas, type LawConfig } from "@/lib/playbooks/law-site-config"
+import { dotted } from "@gogetspace/baseplate"
 
 /** §6.5 sample headlines, by the highest-intent scenario */
 export function lawHeroCopy(c: LawConfig) {
@@ -63,7 +64,7 @@ export function LawHero({ c, theme, cta, secondary, compact }: { c: LawConfig; t
   return (
     <div className={cn("grid items-center gap-10 py-12 @3xl:py-20", centered ? "justify-items-center text-center" : "@3xl:grid-cols-[1.1fr_1fr] @3xl:gap-14")}>
       <div className={cn("flex flex-col gap-5", centered && "max-w-3xl items-center")}>
-        <p className="text-[12px] font-semibold tracking-[0.08em] text-(--s-primary) uppercase">{copy.eyebrow}</p>
+        <p className="text-[12px] font-semibold tracking-[0.08em] text-(--s-primary) uppercase">{dotted(copy.eyebrow)}</p>
         <h1 className="text-[36px] leading-[1.08] tracking-tight text-balance @3xl:text-[54px]" style={{ fontFamily: "var(--s-heading)", fontWeight: theme.headingWeight }}>
           {copy.title}
         </h1>

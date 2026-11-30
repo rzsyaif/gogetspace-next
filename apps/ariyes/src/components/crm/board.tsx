@@ -2,7 +2,7 @@
 
 import { useState, type DragEvent } from "react"
 import { AlertCircle, CalendarClock } from "lucide-react"
-import { Button, Dialog, DialogContent } from "@gogetspace/baseplate"
+import { Button, Dialog, DialogContent, dotted } from "@gogetspace/baseplate"
 import { LOST_REASONS, ago, daysBetween, formatMoney, isOpen, isoDay, type CrmEnquiry, type CrmStage } from "@gogetspace/modules"
 import { cn } from "@gogetspace/baseplate/cn"
 import { useCrm } from "./crm-store"
@@ -43,7 +43,7 @@ function Card({ e, onDragStart, dragging }: { e: CrmEnquiry; onDragStart: (ev: D
             <CalendarClock aria-hidden className="size-3.5 shrink-0" />
             <span className="truncate">
               {e.nextStep.text}
-              {late ? " · overdue" : e.nextStep.due === today ? " · today" : ""}
+              {dotted(late ? " · overdue" : e.nextStep.due === today ? " · today" : "")}
             </span>
           </span>
         ) : (
@@ -54,7 +54,7 @@ function Card({ e, onDragStart, dragging }: { e: CrmEnquiry; onDragStart: (ev: D
         )
       ) : (
         <span className="type-caption text-fg-tertiary">
-          {e.lostReason ? `${e.lostReason} · ` : ""}
+          {dotted(e.lostReason ? `${e.lostReason} · ` : "")}
           {e.closedAt ? ago(e.closedAt, now) : ""}
         </span>
       )}
@@ -127,7 +127,7 @@ export function Board({ height }: { /** cap the board's height (the home page); 
                 </div>
                 <p className="px-3 pb-2 type-caption text-fg-tertiary tabular-nums">
                   {total ? formatMoney(total, currency) : "No value yet"}
-                  {s.kind !== "open" && ` · last ${CLOSED_WINDOW_DAYS} days`}
+                  {dotted(s.kind !== "open" && ` · last ${CLOSED_WINDOW_DAYS} days`)}
                 </p>
                 <div className="flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto px-2 pb-2">
                   {cards.map((e) => (

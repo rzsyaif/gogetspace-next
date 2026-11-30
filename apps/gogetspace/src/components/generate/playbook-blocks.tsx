@@ -3,7 +3,7 @@
 import { useState } from "react"
 import { motion } from "motion/react"
 import { ChevronDown, CircleCheck, FlaskConical, Pencil, ShieldCheck, Star } from "lucide-react"
-import { Alert, Badge, Button, Chip } from "@gogetspace/baseplate"
+import { Alert, Badge, Button, Chip, dotted, Dot, capFirst } from "@gogetspace/baseplate"
 import { cn } from "@gogetspace/baseplate/cn"
 import type { Msg } from "@/lib/generation/state"
 import { planOf } from "@/lib/playbooks/niches"
@@ -121,12 +121,12 @@ export function PlanCard({ m, compact }: { m: Extract<Msg, { type: "pb-plan" }>;
           <CircleCheck className="size-4 text-status-success-text" /> Plan for {planOf(pb).name(pb)}
         </p>
         <p className="type-body-sm text-fg-secondary">
-          {pb.goals.map((g) => goalLabel(g)).join(" · ")} — main button “{btn.label}”
+          {dotted(pb.goals.map((g) => goalLabel(g)).join(" · "))} — main button “{btn.label}”
         </p>
         <div className="flex flex-wrap gap-2">
           {tools.map((t) => (
             <Badge key={t.id} tone="brand" dot={false}>
-              {t.name} · {priceLabel(t)}
+              {t.name}<Dot />{capFirst(priceLabel(t))}
             </Badge>
           ))}
           {!tools.length && <span className="type-body-sm text-fg-tertiary">Free parts only</span>}
@@ -167,7 +167,7 @@ export function PlanCard({ m, compact }: { m: Extract<Msg, { type: "pb-plan" }>;
             <div key={l.key} className="flex flex-col gap-2 px-3 py-2.5">
               <div className="flex items-start gap-3">
                 <dt className="w-28 shrink-0 type-body-sm text-fg-tertiary sm:w-36">{l.label}</dt>
-                <dd className="min-w-0 flex-1 type-body-sm text-fg-primary">{l.value}</dd>
+                <dd className="min-w-0 flex-1 type-body-sm text-fg-primary">{dotted(l.value)}</dd>
                 <span className="hidden sm:inline-flex">
                   <SourceTag source={l.source} />
                 </span>

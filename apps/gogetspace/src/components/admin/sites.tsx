@@ -28,6 +28,8 @@ import {
   TableHeaderCell,
   TableRow,
   Textarea,
+  Dot,
+  dotted,
 } from "@gogetspace/baseplate"
 import { PanelHeader, PanelPage } from "@/components/account/panel"
 import { PLANS, planInfo, type Plan } from "@/lib/plans"
@@ -92,7 +94,7 @@ export function SitesPage() {
             <TableHeaderCell>Status</TableHeaderCell>
             <TableHeaderCell>Plan</TableHeaderCell>
             <TableHeaderCell align="right">Pages</TableHeaderCell>
-            <TableHeaderCell align="right">Visitors · 30 d</TableHeaderCell>
+            <TableHeaderCell align="right">Visitors<Dot />30 d</TableHeaderCell>
             <TableHeaderCell align="right">Credits used</TableHeaderCell>
             <TableHeaderCell align="right">Failed builds</TableHeaderCell>
             <TableHeaderCell>Published</TableHeaderCell>
@@ -256,7 +258,7 @@ function ChangePlan({ site, onClose }: { site: AdminSite; onClose: () => void })
       }
     >
       <Field label="New plan">
-        <Select value={plan} onValueChange={(v) => setPlan(v as Plan)} options={PLANS.map((p) => ({ value: p.id, label: `${p.name}${p.price ? ` · $${p.price}/mo` : ""}` }))} />
+        <Select value={plan} onValueChange={(v) => setPlan(v as Plan)} options={PLANS.map((p) => ({ value: p.id, label: dotted(`${p.name}${p.price ? ` · $${p.price}/mo` : ""}`) }))} />
       </Field>
       {down && (
         <Alert tone="warning" size="sm">

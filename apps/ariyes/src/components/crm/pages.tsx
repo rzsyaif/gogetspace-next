@@ -3,7 +3,7 @@
 import { useState } from "react"
 import Link from "next/link"
 import { ArrowRight, Search } from "lucide-react"
-import { Avatar, Button, Chip, Drawer, DrawerContent, Input, Table, TableBody, TableCell, TableEmpty, TableHead, TableHeaderCell, TableRow, buttonVariants } from "@gogetspace/baseplate"
+import { Avatar, Button, Chip, Drawer, DrawerContent, Input, Table, TableBody, TableCell, TableEmpty, TableHead, TableHeaderCell, TableRow, buttonVariants, dotted, Dot, capFirst } from "@gogetspace/baseplate"
 import { SOURCES, ago, followUps, formatMoney, isOpen, type CrmClient, type CrmData } from "@gogetspace/modules"
 import { cn } from "@gogetspace/baseplate/cn"
 import { useCrm } from "./crm-store"
@@ -40,7 +40,7 @@ export function CrmHome() {
       <CrmHeader title="CRM" />
       <CrmBody>
         <div className="mx-auto flex max-w-[1280px] flex-col gap-10 px-4 py-6 sm:px-6 sm:py-8">
-          <Section title={due ? `Follow up today · ${due}` : "Follow up today"}>
+          <Section title={dotted(due ? `Follow up today · ${due}` : "Follow up today")}>
             <FollowUps />
           </Section>
 
@@ -76,7 +76,7 @@ export function CrmHome() {
                           <span className="truncate type-label-md text-fg-primary">{c.name}</span>
                           <span className="flex min-w-0 flex-wrap items-center gap-x-2 type-body-sm text-fg-tertiary">
                             {e && <StageLabel d={data} stageId={e.stageId} />}
-                            <span>· {ago(lastActivity(data, c.id), now)}</span>
+                            <span><Dot />{capFirst(ago(lastActivity(data, c.id), now))}</span>
                           </span>
                         </div>
                         <SeeDetails onClick={() => setOpenClient(c.id)} label={`See details for ${c.name}`} />
@@ -106,7 +106,7 @@ export function CrmHome() {
                         <div className="flex min-w-0 flex-1 flex-col">
                           <span className="truncate type-label-md text-fg-primary">{co.name}</span>
                           <span className="truncate type-body-sm text-fg-tertiary">
-                            {people.length} {people.length === 1 ? "person" : "people"} · {open.length ? `${formatMoney(open.reduce((n, e) => n + (e.value ?? 0), 0), currency)} open` : "nothing open"}
+                            {people.length} {people.length === 1 ? "person" : "people"}<Dot />{capFirst(open.length ? `${formatMoney(open.reduce((n, e) => n + (e.value ?? 0), 0), currency)} open` : "nothing open")}
                           </span>
                         </div>
                         <SeeDetails onClick={() => setOpenCompany(co.id)} label={`See details for ${co.name}`} />
@@ -187,7 +187,7 @@ export function ClientsPage() {
             <div role="group" aria-label="Show" className="flex flex-wrap gap-2">
               {FILTERS.map((f) => (
                 <Chip key={f.id} selected={filter === f.id} aria-pressed={filter === f.id} onClick={() => setFilter(f.id)}>
-                  {f.label}
+                  {dotted(f.label)}
                 </Chip>
               ))}
             </div>
@@ -275,7 +275,7 @@ function CompanyPanel() {
                       <span className="truncate type-label-md text-fg-primary">{p.name}</span>
                       {e && (
                         <span className="truncate type-body-sm text-fg-tertiary">
-                          {e.title} · {e.value != null ? formatMoney(e.value, currency) : "no value"} · {ago(e.updatedAt, now)}
+                          {e.title}<Dot />{capFirst(e.value != null ? formatMoney(e.value, currency) : "no value")}<Dot />{capFirst(ago(e.updatedAt, now))}
                         </span>
                       )}
                     </div>

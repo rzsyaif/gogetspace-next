@@ -2,7 +2,7 @@
 
 import Link from "next/link"
 import { ArrowRight, FileText, FolderTree, NotebookPen, SwatchBook } from "lucide-react"
-import { Badge, Button } from "@gogetspace/baseplate"
+import { Badge, Button, Dot } from "@gogetspace/baseplate"
 import { AnalyticsPanel } from "@/components/account/analytics"
 import { PlanPanel } from "@/components/account/plan-panel"
 import { PanelPage } from "@/components/account/panel"
@@ -95,7 +95,7 @@ export function DraftPreview() {
       <span className="grid size-14 place-items-center rounded-full bg-surface text-fg-secondary shadow-block-sm">
         <NotebookPen className="size-7" strokeWidth={1.5} />
       </span>
-      <Badge dot={false}>DRAFT · {site.pagesPlanned} pages planned</Badge>
+      <Badge dot={false}>DRAFT<Dot />{site.pagesPlanned} pages planned</Badge>
       <p className="type-h5 text-fg-primary">Nothing built yet</p>
       <p className="max-w-sm type-body-sm text-fg-secondary">Confirm the brief, style and page plan, and the preview of {site.name} appears here while I build it.</p>
       <Button asChild variant="secondary">

@@ -9,6 +9,7 @@ import { BUSINESS } from "@/lib/bakti/content"
 import { CLINIC_PHOTO } from "@/components/site/assets"
 import { siteFontVars } from "./site-fonts"
 import { themeVars } from "./ui"
+import { Dot } from "@gogetspace/baseplate"
 
 /**
  * The hero section the style step previews. The markup is generated once from the brief; every style option is
@@ -47,7 +48,7 @@ export function HeroPreview({ theme, viewport }: { theme: SiteTheme; viewport: n
         {/* hero */}
         <div className="grid items-center gap-8 px-5 py-10 @3xl:grid-cols-[1.1fr_1fr] @3xl:gap-12 @3xl:px-10 @3xl:py-16">
           <div className="flex flex-col gap-5">
-            <p className="text-[12px] font-semibold tracking-[0.08em] text-(--s-primary) uppercase">Clinical laboratory · Penang</p>
+            <p className="text-[12px] font-semibold tracking-[0.08em] text-(--s-primary) uppercase">Clinical laboratory<Dot />Penang</p>
             <h1 className="text-[36px] leading-[1.06] tracking-tight @3xl:text-[56px]" style={{ fontFamily: "var(--s-heading)", fontWeight: theme.headingWeight }}>
               Lab results you and your doctor can act on
             </h1>
@@ -75,7 +76,7 @@ export function HeroPreview({ theme, viewport }: { theme: SiteTheme; viewport: n
               </span>
               <span className="flex flex-col">
                 <span className="text-[13px] font-semibold">Results ready</span>
-                <span className="text-[12px] text-(--s-muted)">Sent to your phone · 4:12 pm</span>
+                <span className="text-[12px] text-(--s-muted)">Sent to your phone<Dot />4:12 pm</span>
               </span>
             </div>
           </div>

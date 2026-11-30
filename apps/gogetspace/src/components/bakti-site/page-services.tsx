@@ -7,6 +7,7 @@ import { cn } from "@gogetspace/baseplate/cn"
 import { PACKAGES, PREP, TESTS, type Test } from "@/lib/bakti/content"
 import { useSite } from "./site-shell"
 import { Card, Eyebrow, FieldLabel, H, PageHero, Price, SButton, SLink, Section, inputClass } from "./ui"
+import { dotted, Dot, capFirst } from "@gogetspace/baseplate"
 
 export function ServicesPage() {
   const { href } = useSite()
@@ -99,7 +100,7 @@ export function TestsPage() {
                     <span className="block text-[13px] text-(--s-muted)">{p.tests} tests</span>
                   </td>
                   <td className="border-b border-(--s-line) py-4 pr-4 align-top text-(--s-muted)">{p.for}</td>
-                  <td className="border-b border-(--s-line) py-4 pr-4 align-top text-[14px]">{p.highlights.join(" · ")}</td>
+                  <td className="border-b border-(--s-line) py-4 pr-4 align-top text-[14px]">{dotted(p.highlights.join(" · "))}</td>
                   <td className="border-b border-(--s-line) py-4 pr-4 text-right align-top text-[18px] font-bold"><Price value={p.price} /></td>
                   <td className="border-b border-(--s-line) py-4 pr-2 text-right align-top"><SButton tone={p.featured ? "primary" : "secondary"} onClick={() => book(p.id)}>Book</SButton></td>
                 </tr>
@@ -157,7 +158,7 @@ function TestRow({ t, onBook }: { t: Test; onBook: () => void }) {
           <span className="rounded-full bg-(--s-tint) px-2 py-0.5 text-[12px] font-medium">{t.category}</span>
         </div>
         <p className="text-[14px] text-(--s-muted)">{t.description}</p>
-        <p className="text-[13px] text-(--s-muted)">{t.sample} · {t.fasting ? `Fast ${t.fasting}` : "No fasting"} · Results {t.turnaround.toLowerCase()}</p>
+        <p className="text-[13px] text-(--s-muted)">{t.sample}<Dot />{capFirst(t.fasting ? `Fast ${t.fasting}` : "No fasting")}<Dot />Results {t.turnaround.toLowerCase()}</p>
       </div>
       <div className="flex items-center gap-4">
         <Price value={t.price} className="text-[20px] font-bold" />

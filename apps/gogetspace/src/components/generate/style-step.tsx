@@ -3,7 +3,7 @@
 import { useState, type FormEvent } from "react"
 import { motion } from "motion/react"
 import { ImageIcon, Loader, Monitor, RefreshCw, Smartphone, Sparkles } from "lucide-react"
-import { AttachmentChip, Button, PromptAttachButton, PromptBox, PromptSendButton, RadioDot, SegmentedControl } from "@gogetspace/baseplate"
+import { AttachmentChip, Button, PromptAttachButton, PromptBox, PromptSendButton, RadioDot, SegmentedControl, dotted } from "@gogetspace/baseplate"
 import { cn } from "@gogetspace/baseplate/cn"
 import { ALT_THEMES, CUSTOM_THEME, DENTAL_THEMES, LAW_THEMES, THEMES, type SiteTheme } from "@/lib/bakti/themes"
 import { FONT_STACK, siteFontVars } from "@/components/bakti-site/site-fonts"
@@ -86,7 +86,7 @@ export function StyleStep() {
       {/* hero preview — first on phones so the choice is visible right away */}
       <div className="flex min-w-0 flex-col gap-3 lg:order-last lg:min-h-0 lg:flex-1">
         <div className="flex items-center justify-between gap-3">
-          <p className="type-label-md text-fg-secondary">{selected ? `Hero preview · ${selected.name}` : "Hero preview"}</p>
+          <p className="type-label-md text-fg-secondary">{dotted(selected ? `Hero preview · ${selected.name}` : "Hero preview")}</p>
           <SegmentedControl
             label="Preview size"
             size="sm"

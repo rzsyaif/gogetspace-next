@@ -6,6 +6,7 @@ import { Check, ChevronDown } from "lucide-react"
 import { cn } from "../cn"
 import { fieldControl, useField } from "./field"
 import { menuItemClass, menuPanelClass } from "./dropdown-menu"
+import { dotted } from "./dot"
 
 export interface SelectOption {
   value: string
@@ -53,7 +54,7 @@ export function Select({
           <S.Viewport>
             {options.map((o) => (
               <S.Item key={o.value} value={o.value} disabled={o.disabled} className={cn(menuItemClass, "data-[state=checked]:bg-accent-blue-subtle data-[state=checked]:text-fg-link")}>
-                <S.ItemText>{o.label}</S.ItemText>
+                <S.ItemText>{dotted(o.label)}</S.ItemText>
                 <S.ItemIndicator className="ml-auto">
                   <Check aria-hidden className="size-4" />
                 </S.ItemIndicator>

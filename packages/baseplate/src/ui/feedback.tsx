@@ -1,6 +1,7 @@
 import type { ReactNode } from "react"
 import { AlertTriangle, Check, CircleAlert, CircleCheck, Info, Loader2, X } from "lucide-react"
 import { cn } from "../cn"
+import { dotted } from "./dot"
 
 type Tone = "neutral" | "info" | "success" | "warning" | "error"
 
@@ -38,8 +39,8 @@ export function Alert({
   const t = ALERT[tone]
   const text = (
     <div className="flex min-w-0 flex-1 flex-col gap-1">
-      {title && <p className={cn(size === "sm" ? "type-label-md" : "type-label-lg", t.title)}>{title}</p>}
-      {children && <div className={cn("type-body-sm", title || tone === "neutral" ? (tone === "neutral" ? "text-fg-secondary" : "text-fg-primary") : t.title)}>{children}</div>}
+      {title && <p className={cn(size === "sm" ? "type-label-md" : "type-label-lg", t.title)}>{dotted(title)}</p>}
+      {children && <div className={cn("type-body-sm", title || tone === "neutral" ? (tone === "neutral" ? "text-fg-secondary" : "text-fg-primary") : t.title)}>{dotted(children)}</div>}
     </div>
   )
   return (
@@ -87,7 +88,7 @@ export function Toast({
       <span className={cn("grid size-7 shrink-0 place-items-center rounded-full", t.spin ? "" : "text-fg-on-action", t.badge)}>
         <t.Icon aria-hidden className={cn("size-4", t.spin && "animate-spin")} />
       </span>
-      <span className="type-label-md text-fg-inverse">{message}</span>
+      <span className="type-label-md text-fg-inverse">{dotted(message)}</span>
       {action && (
         <button type="button" onClick={action.onClick} className="type-label-md text-fg-inverse-action hover:underline focus-visible:outline-none focus-visible:focus-ring rounded-sm">
           {action.label}

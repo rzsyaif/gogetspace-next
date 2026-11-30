@@ -2,7 +2,7 @@
 
 import { useState, type FormEvent } from "react"
 import { ArrowLeft, CircleCheck, CreditCard, Loader, Search, ShieldCheck } from "lucide-react"
-import { Badge, Button, Dialog, DialogContent, Field, Input, RadioCard, Select, Stepper } from "@gogetspace/baseplate"
+import { Badge, Button, Dialog, DialogContent, Field, Input, RadioCard, Select, Stepper, Dot, dotted } from "@gogetspace/baseplate"
 import { cn } from "@gogetspace/baseplate/cn"
 import { planInfo } from "@/lib/plans"
 import { ACCOUNT, searchDomains } from "@/lib/account/data"
@@ -90,7 +90,7 @@ function BuyDomain({ onClose, siteId }: { onClose: () => void; siteId?: string }
               Back
             </Button>
             {step === "duration" ? (
-              <Button onClick={() => setStep("payment")}>Continue · {usd(total)}</Button>
+              <Button onClick={() => setStep("payment")}>Continue<Dot />{usd(total)}</Button>
             ) : (
               <Button onClick={pay} disabled={paying} leadingIcon={paying ? <Loader className="animate-spin" /> : undefined}>
                 {paying ? "Paying…" : `Pay ${usd(total)}`}
@@ -106,7 +106,7 @@ function BuyDomain({ onClose, siteId }: { onClose: () => void; siteId?: string }
         onSelect={(i) => i < index && !paying && setStep(STEPS[i].id)}
         steps={STEPS.map((st, i) => ({
           title: st.label,
-          caption: i === 0 ? pick?.name ?? "Search a name" : i === 1 ? (pick && index > 1 ? `${years} ${years === 1 ? "year" : "years"} · ${usd(total)}` : "1–5 years") : "Card on file",
+          caption: i === 0 ? pick?.name ?? "Search a name" : i === 1 ? (pick && index > 1 ? dotted(`${years} ${years === 1 ? "year" : "years"} · ${usd(total)}`) : "1–5 years") : "Card on file",
           state: i < index ? "done" : i === index ? "current" : "upcoming",
         }))}
       />
@@ -160,7 +160,7 @@ function BuyDomain({ onClose, siteId }: { onClose: () => void; siteId?: string }
       {step === "duration" && pick && (
         <div className="flex flex-col gap-4">
           <p className="type-body-md text-fg-secondary">
-            <strong className="font-semibold text-fg-primary">{pick.name}</strong> · {usd(pick.price)} per year. Renews automatically; you can turn that off anytime.
+            <strong className="font-semibold text-fg-primary">{pick.name}</strong><Dot />{usd(pick.price)} per year. Renews automatically; you can turn that off anytime.
           </p>
           <fieldset className="grid gap-2 sm:grid-cols-2">
             <legend className="sr-only">How long</legend>
@@ -171,7 +171,7 @@ function BuyDomain({ onClose, siteId }: { onClose: () => void; siteId?: string }
                 checked={years === y}
                 onChange={() => setYears(y)}
                 title={`${y} ${y === 1 ? "year" : "years"}`}
-                description={`${usd(pick.price * y)}${y >= 3 ? " · fewer renewals to remember" : ""}`}
+                description={dotted(`${usd(pick.price * y)}${y >= 3 ? " · fewer renewals to remember" : ""}`)}
               />
             ))}
           </fieldset>
@@ -186,7 +186,7 @@ function BuyDomain({ onClose, siteId }: { onClose: () => void; siteId?: string }
           <dl className="flex flex-col gap-2 rounded-md bg-subtle p-4 type-body-sm">
             <div className="flex justify-between gap-3">
               <dt className="text-fg-secondary">
-                {pick.name} · {years} {years === 1 ? "year" : "years"}
+                {pick.name}<Dot />{years} {years === 1 ? "year" : "years"}
               </dt>
               <dd className="text-fg-primary tabular-nums">{usd(total)}</dd>
             </div>
@@ -203,7 +203,7 @@ function BuyDomain({ onClose, siteId }: { onClose: () => void; siteId?: string }
           </dl>
           <fieldset className="flex flex-col gap-2">
             <legend className="mb-2 type-label-md text-fg-primary">Pay with</legend>
-            <RadioCard name="card" checked={card === "saved"} onChange={() => setCard("saved")} title={`${ACCOUNT.card.brand} ending in ${ACCOUNT.card.last4}`} description={`Expires ${ACCOUNT.card.expires} · used for your plans`} />
+            <RadioCard name="card" checked={card === "saved"} onChange={() => setCard("saved")} title={`${ACCOUNT.card.brand} ending in ${ACCOUNT.card.last4}`} description={dotted(`Expires ${ACCOUNT.card.expires} · used for your plans`)} />
             <RadioCard name="card" checked={card === "new"} onChange={() => setCard("new")} title="A different card">
               {card === "new" && (
                 <span className="mt-2 grid grid-cols-2 gap-2">

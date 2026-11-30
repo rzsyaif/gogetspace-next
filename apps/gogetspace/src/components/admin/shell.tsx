@@ -18,7 +18,7 @@ import {
   Users,
   WalletMinimal,
 } from "lucide-react"
-import { Avatar, Badge, Drawer, DrawerContent, DrawerTrigger, IconButton, Input, Logo, NavItem, Toast, TooltipProvider } from "@gogetspace/baseplate"
+import { Avatar, Badge, Drawer, DrawerContent, DrawerTrigger, IconButton, Input, Logo, NavItem, Toast, TooltipProvider, Dot, capFirst } from "@gogetspace/baseplate"
 import { cn } from "@gogetspace/baseplate/cn"
 import { ME, SERVICES } from "@/lib/admin/data"
 import { useAdmin, useToast } from "@/lib/admin/store"
@@ -182,7 +182,7 @@ function AdminNav({ onNavigate }: { onNavigate?: () => void }) {
           <span className="flex min-w-0 flex-1 flex-col">
             <span className="truncate type-label-md text-fg-primary">{ME.name}</span>
             <span className="truncate type-caption text-fg-tertiary">
-              {ME.role} · {ME.email}
+              {ME.role}<Dot />{capFirst(ME.email)}
             </span>
           </span>
         </div>

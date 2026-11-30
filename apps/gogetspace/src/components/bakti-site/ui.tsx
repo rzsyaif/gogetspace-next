@@ -91,7 +91,7 @@ export function Price({ value, className }: { value: number; className?: string 
   )
 }
 
-export function PageHero({ eyebrow, title, intro, children }: { eyebrow: string; title: string; intro: string; children?: ReactNode }) {
+export function PageHero({ eyebrow, title, intro, children }: { eyebrow: ReactNode; title: string; intro: ReactNode; children?: ReactNode }) {
   return (
     <section className="border-b border-(--s-line) bg-(--s-tint) py-14 sm:py-20">
       <div className={cn(container, "flex flex-col gap-4")}>

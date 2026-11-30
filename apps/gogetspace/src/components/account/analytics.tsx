@@ -2,7 +2,7 @@
 
 import { useState } from "react"
 import { BarChart3, Lock } from "lucide-react"
-import { Alert, Button, SegmentedControl } from "@gogetspace/baseplate"
+import { Alert, Button, SegmentedControl, dotted } from "@gogetspace/baseplate"
 import { planInfo, type Plan } from "@/lib/plans"
 import { KEY_ACTIONS, SOURCES, TOP_PAGES, dailyStats, type DayStat, type Site } from "@/lib/account/data"
 import { AreaChart, BarList, StatTile } from "./charts"
@@ -68,7 +68,7 @@ export function AnalyticsPanel({ site, plan, onUpgrade }: { site: Site; plan: Pl
     <div className="flex flex-col gap-6">
       <PanelHeader
         title="Analytics"
-        description={`${site.name} · ${planInfo(plan).name} plan shows the last ${allowed === 365 ? "12 months" : `${allowed} days`}`}
+        description={dotted(`${site.name} · ${planInfo(plan).name} plan shows the last ${allowed === 365 ? "12 months" : `${allowed} days`}`)}
         actions={
           <SegmentedControl
             label="Period"

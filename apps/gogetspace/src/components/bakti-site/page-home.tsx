@@ -9,6 +9,7 @@ import { AUDIENCES, BUSINESS, FAQS, LOCATIONS, PACKAGES, STEPS, TESTIMONIALS, TE
 import { CLINIC_PHOTO } from "@/components/site/assets"
 import { useSite } from "./site-shell"
 import { Card, Eyebrow, H, Price, SButton, SLink, Section, container } from "./ui"
+import { Dot, capFirst } from "@gogetspace/baseplate"
 
 const TRUST = [
   { Icon: Award, label: `${BUSINESS.accreditation} accredited` },
@@ -23,7 +24,7 @@ export function HomePage({ theme }: { theme: SiteTheme }) {
 
   const heroCopy = (
     <div className={cn("flex flex-col gap-6", theme.hero === "centered" && "items-center text-center")}>
-      <Eyebrow className={theme.hero === "banner" ? "text-(--s-soft)" : undefined}>Clinical laboratory · Penang</Eyebrow>
+      <Eyebrow className={theme.hero === "banner" ? "text-(--s-soft)" : undefined}>Clinical laboratory<Dot />Penang</Eyebrow>
       <H as="h1" className={cn("text-[40px] leading-[1.05] tracking-tight sm:text-[60px]", theme.hero === "banner" && "text-white")}>
         Lab results you and your doctor can act on
       </H>
@@ -79,7 +80,7 @@ export function HomePage({ theme }: { theme: SiteTheme }) {
                 </span>
                 <span className="flex flex-col">
                   <span className="text-[14px] font-semibold">Results ready</span>
-                  <span className="text-[13px] text-(--s-muted)">Sent to your phone · 4:12 pm</span>
+                  <span className="text-[13px] text-(--s-muted)">Sent to your phone<Dot />4:12 pm</span>
                 </span>
               </div>
             </div>
@@ -142,7 +143,7 @@ export function HomePage({ theme }: { theme: SiteTheme }) {
               </div>
               <p className="flex-1 text-[14px] leading-relaxed text-(--s-muted)">{t.description}</p>
               <div className="flex items-center justify-between gap-2 border-t border-(--s-line) pt-3 text-[13px]">
-                <span className="text-(--s-muted)">{t.fasting ? `Fast ${t.fasting}` : "No fasting"} · {t.turnaround}</span>
+                <span className="text-(--s-muted)">{t.fasting ? `Fast ${t.fasting}` : "No fasting"}<Dot />{capFirst(t.turnaround)}</span>
                 <button type="button" onClick={() => book(t.id)} className="font-semibold text-(--s-primary) hover:underline">Book</button>
               </div>
             </Card>

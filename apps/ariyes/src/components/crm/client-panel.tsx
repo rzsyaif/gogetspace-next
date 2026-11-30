@@ -2,7 +2,7 @@
 
 import { useState } from "react"
 import { ArrowRightLeft, CalendarPlus, Flag, Mail, MessageSquareText, Phone, PhoneCall, Send, Sparkles } from "lucide-react"
-import { Avatar, Button, Drawer, DrawerContent, Field, Input, Select, Textarea, buttonVariants } from "@gogetspace/baseplate"
+import { Avatar, Button, Drawer, DrawerContent, Field, Input, Select, Textarea, buttonVariants, dotted, Dot } from "@gogetspace/baseplate"
 import { LOST_REASONS, SOURCES, ago, isoDay, stageOf, type ActivityKind, type CrmEnquiry } from "@gogetspace/modules"
 import { cn } from "@gogetspace/baseplate/cn"
 import { useCrm } from "./crm-store"
@@ -142,8 +142,8 @@ export function ClientPanel() {
               <div className="flex min-w-0 flex-col">
                 <span className="truncate type-h5 text-fg-primary">{c.name}</span>
                 <span className="truncate type-body-sm text-fg-secondary">
-                  {company ? `${company.name} · ` : ""}
-                  {SOURCES.find((s) => s.id === c.source)?.label} · since {new Date(c.createdAt).toLocaleDateString("en-GB", { day: "numeric", month: "short" })}
+                  {dotted(company ? `${company.name} · ` : "")}
+                  {SOURCES.find((s) => s.id === c.source)?.label}<Dot />Since {new Date(c.createdAt).toLocaleDateString("en-GB", { day: "numeric", month: "short" })}
                 </span>
               </div>
             </div>

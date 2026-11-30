@@ -4,6 +4,7 @@ import { useId, type ReactNode } from "react"
 import { Checkbox as CB, Switch as SW } from "radix-ui"
 import { Check, Minus } from "lucide-react"
 import { cn } from "../cn"
+import { dotted } from "./dot"
 
 type CheckedState = boolean | "indeterminate"
 
@@ -47,7 +48,7 @@ export function Checkbox({
       </CB.Root>
       <label htmlFor={id} className="flex cursor-pointer flex-col gap-0.5">
         <span className="type-body-md text-fg-primary">{label}</span>
-        {description && <span className="type-body-sm text-fg-secondary">{description}</span>}
+        {description && <span className="type-body-sm text-fg-secondary">{dotted(description)}</span>}
       </label>
     </div>
   )
@@ -132,8 +133,8 @@ export function RadioCard({
       <input type="radio" name={name} checked={checked} onChange={onChange} className="sr-only" />
       <RadioDot checked={checked} className="mt-0.5" />
       <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-        <span className="type-label-md text-fg-primary">{title}</span>
-        {description && <span className="type-body-sm text-fg-secondary">{description}</span>}
+        <span className="type-label-md text-fg-primary">{dotted(title)}</span>
+        {description && <span className="type-body-sm text-fg-secondary">{dotted(description)}</span>}
         {children}
       </span>
     </label>

@@ -2,6 +2,7 @@
 
 import { useLayoutEffect, useRef, useState } from "react"
 import { cn } from "@gogetspace/baseplate/cn"
+import type { ReactNode } from "react"
 
 export interface Point {
   label: string
@@ -146,7 +147,7 @@ export function BarList({ rows, format }: { rows: { label: string; sub?: string;
 }
 
 /** Stat tile: label · value · signed delta vs the previous period. */
-export function StatTile({ label, value, delta, upIsGood = true, className }: { label: string; value: string; delta?: number | null; upIsGood?: boolean; className?: string }) {
+export function StatTile({ label, value, delta, upIsGood = true, className }: { label: ReactNode; value: string; delta?: number | null; upIsGood?: boolean; className?: string }) {
   const good = delta == null ? null : delta === 0 ? null : (delta > 0) === upIsGood
   return (
     <div className={cn("flex flex-col gap-1 rounded-lg border border-line-default bg-surface p-4", className)}>

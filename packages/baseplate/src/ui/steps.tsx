@@ -1,6 +1,7 @@
 import type { ReactNode } from "react"
 import { AlertTriangle, Check, CircleAlert, Loader, X } from "lucide-react"
 import { cn } from "../cn"
+import { dotted } from "./dot"
 
 export type StepStatus = "done" | "running" | "failed" | "warning" | "pending"
 
@@ -75,7 +76,7 @@ export function Step({
 export interface StepperStep {
   title: string
   /** small line under the title ("Confirmed", "Awaiting confirmation"…) */
-  caption?: string
+  caption?: ReactNode
   /** done shows a check; warning a caution mark; current is highlighted */
   state: "done" | "current" | "upcoming" | "warning"
   /** colour of the caption (and the check/caution mark) regardless of position, e.g. a confirmed current step */
@@ -107,7 +108,7 @@ export function Stepper({ steps, label, onSelect, className }: { steps: StepperS
             </span>
             {st.caption && (
               <span className={cn("max-w-full truncate type-caption", tone === "success" ? "text-status-success-text" : tone === "warning" ? "text-status-warning-text" : "text-fg-tertiary")}>
-                {st.caption}
+                {dotted(st.caption)}
               </span>
             )}
           </>
