@@ -44,6 +44,14 @@ Environment variables (one per app, pointing at the other):
 An Ariyes project's id is its GoGetSpace site's id, so `/{siteId}/{tool}` opens the right project. Each GoGetSpace module
 maps to its Ariyes tool through `gogetspaceModules` in the catalog; modules with no tool there open the project home.
 
+## Writing UI copy
+
+- **Separators are drawn, not typed.** Never put a "·" in visible text. Use `<Dot />` (an 8px SVG circle in the text's colour) or `dotted("Check-up · 30 min")` from `@gogetspace/baseplate`.
+- **The bit after a separator starts with a capital:** "Overdue", dot, "Call back about the plan", dot, "2 days overdue". `dotted()` and `capFirst()` do this for you. They leave numbers, emails and web addresses alone.
+- **Baseplate applies it itself.** Its toasts, alerts, dialog descriptions, field help, select options, tooltips, radio cards and stepper captions run their text through `dotted()`.
+- **Lint enforces it.** ESLint flags a typed "·" in JSX in both apps.
+- **Plain text stays plain.** A "·" is fine where only text can go: browser-tab titles, `aria-label`s and input placeholders.
+
 ## Handing off: what's mocked and where to plug in
 
 | What | Mocked in | Replace with |

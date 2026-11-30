@@ -22,6 +22,7 @@ import {
   iconButtonVariants,
   Tooltip,
   TooltipProvider,
+  dotted,
 } from "@gogetspace/baseplate"
 import { cn } from "@gogetspace/baseplate/cn"
 import { ACCOUNT, ENQUIRIES, type Site } from "@/lib/account/data"
@@ -215,7 +216,7 @@ function InboxButton({ active, onNavigate }: { active?: boolean; onNavigate?: ()
   const { enquiryStatus } = useAccountState()
   const unread = ENQUIRIES.filter((e) => enquiryStatus[e.id] === "new").length
   return (
-    <Tooltip content={unread ? `Inbox · ${unread} new` : "Inbox"}>
+    <Tooltip content={dotted(unread ? `Inbox · ${unread} new` : "Inbox")}>
       <Link
         href="/dashboard/inbox"
         onClick={onNavigate}

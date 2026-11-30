@@ -6,7 +6,8 @@ import { Tooltip } from "./tooltip"
 
 export interface SegmentedOption<T extends string | number | boolean> {
   value: T
-  label: string
+  /** text, or text with a `Dot`; icon-only options need plain text (it names the button) */
+  label: ReactNode
   icon?: ReactNode
   /** extra hint on hover; icon-only options show their label instead */
   tooltip?: ReactNode
@@ -81,7 +82,7 @@ export function SegmentedControl<T extends string | number | boolean>({
             role={as === "tablist" ? "tab" : "radio"}
             aria-checked={as === "radiogroup" ? selected : undefined}
             aria-selected={as === "tablist" ? selected : undefined}
-            aria-label={iconOnly ? o.label : undefined}
+            aria-label={iconOnly && typeof o.label === "string" ? o.label : undefined}
             tabIndex={selected || (index < 0 && i === 0) ? 0 : -1}
             onClick={() => onChange(o.value)}
             className={cn(

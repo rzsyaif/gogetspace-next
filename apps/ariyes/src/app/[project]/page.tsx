@@ -1,5 +1,5 @@
 import type { Metadata } from "next"
-import { Badge } from "@gogetspace/baseplate"
+import { Badge, Dot } from "@gogetspace/baseplate"
 import { getHomeLayout, getMe, getPeeks, getProject } from "@gogetspace/modules/mock"
 import { HomeTools } from "@/components/home-tools"
 
@@ -24,7 +24,7 @@ export default async function ProjectHome({ params }: PageProps<"/[project]">) {
             <h1 className="type-h2 text-fg-primary">Welcome back, {first}</h1>
             <p className="flex flex-wrap items-center gap-x-2 gap-y-1 type-body-md text-fg-secondary">
               <span>{project.name}</span>
-              <span aria-hidden>·</span>
+              <span aria-hidden><Dot /></span>
               <span>{project.domain}</span>
               <Badge tone="success">Live</Badge>
             </p>

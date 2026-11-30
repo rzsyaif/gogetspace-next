@@ -21,6 +21,9 @@ import {
   TableHead,
   TableHeaderCell,
   TableRow,
+  Dot,
+  capFirst,
+  dotted,
 } from "@gogetspace/baseplate"
 import { PanelHeader, PanelPage, PanelSection } from "@/components/account/panel"
 import { ME, PERMISSIONS, minutesLabel, type PlanSettings, type Role } from "@/lib/admin/data"
@@ -105,7 +108,7 @@ export function PlansAdminPage() {
               <span className="flex min-w-0 flex-1 flex-col">
                 <span className="type-label-md text-fg-primary">{f.label}</span>
                 <span className="type-caption text-fg-tertiary">
-                  {f.help} · {f.audience}
+                  {f.help}<Dot />{capFirst(f.audience)}
                 </span>
               </span>
               <Switch
@@ -371,7 +374,7 @@ export function AuditPage() {
               <TableCell>
                 <span className="block max-w-[240px] truncate">{a.target}</span>
               </TableCell>
-              <TableCell className="min-w-[280px] whitespace-normal text-fg-secondary">{a.detail ?? "—"}</TableCell>
+              <TableCell className="min-w-[280px] whitespace-normal text-fg-secondary">{dotted(a.detail ?? "—")}</TableCell>
             </TableRow>
           ))}
         </TableBody>

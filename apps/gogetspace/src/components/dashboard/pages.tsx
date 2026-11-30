@@ -4,7 +4,7 @@ import { useState } from "react"
 import Link from "next/link"
 import { ChevronDown, CreditCard, Download, ExternalLink, Globe, Link2, Plus, ShoppingCart } from "lucide-react"
 import { useSearchParams } from "next/navigation"
-import { Alert, Badge, Button, Checkbox, Dialog, DialogContent, DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger, Field, Input, Select, Switch } from "@gogetspace/baseplate"
+import { Alert, Badge, Button, Checkbox, Dialog, DialogContent, DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger, Field, Input, Select, Switch, Dot, capFirst, dotted } from "@gogetspace/baseplate"
 import { BuyDomainDialog } from "@/components/account/buy-domain"
 import { ConnectDomainDialog } from "@/components/account/connect-domain"
 import { cn } from "@gogetspace/baseplate/cn"
@@ -42,7 +42,7 @@ export function WebsitesPage() {
               <th className="px-4 py-3 font-medium">Website</th>
               <th className="px-4 py-3 font-medium">Status</th>
               <th className="px-4 py-3 font-medium">Plan</th>
-              <th className="px-4 py-3 text-right font-medium">Visitors · 7 days</th>
+              <th className="px-4 py-3 text-right font-medium">Visitors<Dot />7 days</th>
               <th className="px-4 py-3 text-right font-medium">New enquiries</th>
               <th className="px-4 py-3 font-medium">Last edited</th>
               <th className="px-4 py-3">
@@ -153,7 +153,7 @@ export function DomainsPage() {
                   </span>
                   {site ? (
                     <Badge tone="success" className="max-w-[260px] truncate">
-                      In use · {site.name}
+                      In use<Dot />{capFirst(site.name)}
                     </Badge>
                   ) : (
                     <Badge dot={false}>Unused</Badge>
@@ -224,7 +224,7 @@ function DomainRow({ site, name, kind, status, ok, pending }: { site: Site; name
         <div className="flex min-w-0 flex-1 flex-col">
           <span className="truncate type-label-lg text-fg-primary">{name}</span>
           <span className="truncate type-body-sm text-fg-secondary">
-            {kind} · {site.name}
+            {kind}<Dot />{capFirst(site.name)}
           </span>
         </div>
         <Badge tone={ok ? "success" : pending ? "warning" : "neutral"}>{status}</Badge>
@@ -359,9 +359,9 @@ export function BillingPage() {
             {invoices.map((inv) => (
               <li key={inv.id} className="flex flex-wrap items-center gap-x-4 gap-y-1 py-3 first:pt-0 last:pb-0">
                 <span className="flex min-w-0 flex-1 flex-col">
-                  <span className="type-label-md text-fg-primary">{inv.description}</span>
+                  <span className="type-label-md text-fg-primary">{dotted(inv.description)}</span>
                   <span className="truncate type-body-sm text-fg-tertiary">
-                    {inv.date} · {inv.siteId ? siteName(inv.siteId) : "Domain"} · {inv.id}
+                    {inv.date}<Dot />{capFirst(inv.siteId ? siteName(inv.siteId) : "Domain")}<Dot />{inv.id}
                   </span>
                 </span>
                 <Badge tone="success">Paid</Badge>

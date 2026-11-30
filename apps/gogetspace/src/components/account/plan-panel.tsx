@@ -3,7 +3,7 @@
 import { useState } from "react"
 import Link from "next/link"
 import { CalendarClock, Check, CreditCard } from "lucide-react"
-import { Alert, Badge, Button, Dialog, ProgressBar } from "@gogetspace/baseplate"
+import { Alert, Badge, Button, Dialog, ProgressBar, dotted } from "@gogetspace/baseplate"
 import { cn } from "@gogetspace/baseplate/cn"
 import { PLANS, PLAN_RANK, planInfo, type Plan } from "@/lib/plans"
 import { PlanChangeDialog } from "./plan-change"
@@ -103,7 +103,7 @@ export function PlanPanel({
         <PanelSection title="Current plan" actions={<Badge tone="brand" dot={false}>{current.name}</Badge>} className="lg:col-span-8">
           <p className="type-body-md text-fg-secondary">
             {current.price ? `${current.priceLabel} per month` : "Free forever"}
-            {usage.renews && current.price ? ` · renews ${usage.renews}` : ""}
+            {dotted(usage.renews && current.price ? ` · renews ${usage.renews}` : "")}
           </p>
           <div className="grid gap-5 sm:grid-cols-2">
             <Usage
@@ -175,7 +175,7 @@ export function PlanPanel({
           <div className="flex flex-wrap items-baseline justify-between gap-2 border-t border-line-default pt-3">
             <span className="type-body-sm text-fg-secondary">
               {current.name} {current.price ? `$${current.price}` : "$0"} + add-ons ${addons.reduce((n, a) => n + a.price, 0)}
-              {billing.billed ? "" : " · charged from when you publish"}
+              {dotted(billing.billed ? "" : " · charged from when you publish")}
             </span>
             <span className="type-label-lg text-fg-primary tabular-nums">${current.price + addons.reduce((n, a) => n + a.price, 0)} / month</span>
           </div>

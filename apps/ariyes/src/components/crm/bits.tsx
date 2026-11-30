@@ -53,7 +53,7 @@ export function StatsStrip({ className }: { className?: string }) {
 }
 
 /** a section on a page: heading, an optional link or action on the right, then the content */
-export function Section({ title, action, children, className }: { title: string; action?: React.ReactNode; children: React.ReactNode; className?: string }) {
+export function Section({ title, action, children, className }: { title: React.ReactNode; action?: React.ReactNode; children: React.ReactNode; className?: string }) {
   return (
     <section className={cn("flex flex-col gap-3", className)}>
       <div className="flex flex-wrap items-center justify-between gap-2">

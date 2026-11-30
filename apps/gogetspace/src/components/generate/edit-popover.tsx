@@ -3,7 +3,7 @@
 import { useRef, useState, type FormEvent } from "react"
 import { motion } from "motion/react"
 import { ArrowUp, ArrowUpToLine, ImageIcon, PencilLine, Sparkles, Type, Upload, X } from "lucide-react"
-import { IconButton, PromptSendButton } from "@gogetspace/baseplate"
+import { IconButton, PromptSendButton, Dot } from "@gogetspace/baseplate"
 import { cn } from "@gogetspace/baseplate/cn"
 import type { EditKind, EditRect } from "@/components/bakti-site/edit-bridge"
 
@@ -94,7 +94,7 @@ export function EditPopover({
           <PencilLine className="size-5 shrink-0 text-fg-secondary" />
           <span className="flex flex-col">
             <span className="type-label-md text-fg-primary">Edit it myself</span>
-            <span className="type-caption text-fg-tertiary">Type straight on the page · Enter to save, Esc to cancel</span>
+            <span className="type-caption text-fg-tertiary">Type straight on the page<Dot />Enter to save, Esc to cancel</span>
           </span>
         </button>
       )}
@@ -104,7 +104,7 @@ export function EditPopover({
             <Upload className="size-5 shrink-0 text-fg-secondary" />
             <span className="flex flex-col">
               <span className="type-label-md text-fg-primary">Upload my own image</span>
-              <span className="type-caption text-fg-tertiary">JPG, PNG or WebP · replaces this image</span>
+              <span className="type-caption text-fg-tertiary">JPG, PNG or WebP<Dot />Replaces this image</span>
             </span>
           </button>
           <input

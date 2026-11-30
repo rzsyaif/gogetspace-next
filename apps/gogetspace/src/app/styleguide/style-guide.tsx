@@ -59,6 +59,7 @@ import {
   Toast,
   Tooltip,
   TooltipProvider,
+  Dot,
 } from "@gogetspace/baseplate"
 import { ThemeToggle } from "@gogetspace/baseplate/theme"
 import { DetailCard } from "@/components/account/panel"
@@ -482,7 +483,7 @@ export function StyleGuide({ palettes, sources }: { palettes: [string, Record<st
           <Accordion type="single" collapsible className="flex max-w-2xl flex-col gap-3">
             <AccordionItem value="hours">
               <AccordionTrigger meta="3 locations">Opening hours</AccordionTrigger>
-              <AccordionContent className="type-body-sm text-fg-secondary">Mon–Sat 7:30 am – 6 pm · Sunday 8 am – 1 pm</AccordionContent>
+              <AccordionContent className="type-body-sm text-fg-secondary">Mon–Sat 7:30 am – 6 pm<Dot />Sunday 8 am – 1 pm</AccordionContent>
             </AccordionItem>
             <AccordionItem value="prep">
               <AccordionTrigger>Do I need to fast before a blood test?</AccordionTrigger>
@@ -518,7 +519,7 @@ export function StyleGuide({ palettes, sources }: { palettes: [string, Record<st
               <tr>
                 <TableHeaderCell>Website</TableHeaderCell>
                 <TableHeaderCell>Status</TableHeaderCell>
-                <TableHeaderCell align="right">Visitors · 30 d</TableHeaderCell>
+                <TableHeaderCell align="right">Visitors<Dot />30 d</TableHeaderCell>
               </tr>
             </TableHead>
             <TableBody>

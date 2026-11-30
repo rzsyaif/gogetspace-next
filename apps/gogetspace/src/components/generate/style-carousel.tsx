@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, type ReactNode } from "react"
 import { Loader, RefreshCw, Sparkles } from "lucide-react"
-import { IconButton, RadioDot, Tooltip } from "@gogetspace/baseplate"
+import { IconButton, RadioDot, Tooltip, Dot } from "@gogetspace/baseplate"
 import { cn } from "@gogetspace/baseplate/cn"
 import type { SiteTheme } from "@/lib/bakti/themes"
 import { FlowHero } from "./flow-hero"
@@ -75,7 +75,7 @@ export function StyleCarousel({
     <div className="flex flex-col gap-3">
       <div className="flex items-center justify-between gap-3">
         <p className="type-body-sm text-fg-secondary">
-          {options.length} options · <span className="text-fg-tertiary">swipe to compare</span>
+          {options.length} options<Dot /><span className="text-fg-tertiary">swipe to compare</span>
         </p>
         <Tooltip content="Show me different options">
           <IconButton aria-label="Show me different options" size="lg" shape="round" tone="filled" onClick={onShuffle} disabled={shuffling}>

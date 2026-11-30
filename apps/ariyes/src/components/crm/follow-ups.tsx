@@ -2,7 +2,7 @@
 
 import { useState } from "react"
 import { AlarmClock, Check, Mail, Phone } from "lucide-react"
-import { Avatar, Button, DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger, IconButton, Tooltip, iconButtonVariants } from "@gogetspace/baseplate"
+import { Avatar, Button, DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger, IconButton, Tooltip, iconButtonVariants, Dot, capFirst, dotted } from "@gogetspace/baseplate"
 import { followUps, type FollowUpReason } from "@gogetspace/modules"
 import { cn } from "@gogetspace/baseplate/cn"
 import { useCrm } from "./crm-store"
@@ -48,11 +48,11 @@ export function FollowUps({ limit = 6 }: { limit?: number }) {
                   <span className="flex min-w-0 flex-col sm:flex-row sm:items-baseline sm:gap-2">
                     <span className="truncate type-label-md text-fg-primary">{f.client.name}</span>
                     <span className="truncate type-body-sm text-fg-tertiary">
-                      {f.enquiry.title} · <Value e={f.enquiry} className="text-fg-tertiary" />
+                      {f.enquiry.title}<Dot /><Value e={f.enquiry} className="text-fg-tertiary" />
                     </span>
                   </span>
                   <span className="type-body-sm text-fg-secondary sm:truncate">
-                    <span className={cn("font-medium", r.tone)}>{r.label}</span> · {f.why}
+                    <span className={cn("font-medium", r.tone)}>{r.label}</span><Dot />{dotted(capFirst(f.why))}
                   </span>
                 </span>
               </button>

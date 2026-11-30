@@ -2,7 +2,7 @@
 
 import { useState } from "react"
 import { Check, Code2, Copy } from "lucide-react"
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger, Button, SegmentedControl, Tabs, TabsContent, TabsList, TabsTrigger } from "@gogetspace/baseplate"
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger, Button, SegmentedControl, Tabs, TabsContent, TabsList, TabsTrigger, dotted } from "@gogetspace/baseplate"
 import { cn } from "@gogetspace/baseplate/cn"
 import type { Snippet } from "./snippets"
 
@@ -50,7 +50,7 @@ export function CodeBlock({ code, label, maxHeight = 380, copyLabel }: { code: s
   return (
     <div className="min-w-0 overflow-hidden rounded-lg border border-line-default bg-subtle">
       <div className="flex items-center gap-3 border-b border-line-default py-2 pr-2 pl-4">
-        <span className="min-w-0 flex-1 truncate font-mono text-[12px] text-fg-tertiary">{label}</span>
+        <span className="min-w-0 flex-1 truncate font-mono text-[12px] text-fg-tertiary">{dotted(label)}</span>
         <CopyButton text={code} label={copyLabel} />
       </div>
       <pre className="overflow-auto p-4 font-mono text-[13px] leading-[1.6] text-fg-primary" style={{ maxHeight }} tabIndex={0} aria-label={label}>
@@ -82,7 +82,7 @@ export function CodePanel({ items, sources }: { items: Snippet[]; sources: Recor
   return (
     <Accordion type="single" collapsible>
       <AccordionItem value="code">
-        <AccordionTrigger meta={items.map((it) => it.name).join(" · ")}>
+        <AccordionTrigger meta={dotted(items.map((it) => it.name).join(" · "))}>
           <Code2 /> Code
         </AccordionTrigger>
         <AccordionContent>
@@ -114,7 +114,7 @@ export function CodePanel({ items, sources }: { items: Snippet[]; sources: Recor
               return (
                 <TabsContent key={it.name} value={it.name} className="flex min-w-0 flex-col gap-3">
                   {view === "usage" ? (
-                    <CodeBlock label={`${it.name} · usage`} code={`${importLine}\n${it.usage.startsWith("import") ? "" : "\n"}${it.usage}`} />
+                    <CodeBlock label={[it.name, "usage"].join(" · ")} code={`${importLine}\n${it.usage.startsWith("import") ? "" : "\n"}${it.usage}`} />
                   ) : (
                     <>
                       <CodeBlock label={it.file} code={source} maxHeight={480} copyLabel="Copy file" />

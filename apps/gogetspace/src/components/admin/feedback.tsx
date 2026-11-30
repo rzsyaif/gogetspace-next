@@ -4,7 +4,7 @@ import { useState } from "react"
 import Link from "next/link"
 import { useSearchParams } from "next/navigation"
 import { Download, MessageSquareHeart, Search } from "lucide-react"
-import { Badge, Button, Input, SegmentedControl, Select, Switch } from "@gogetspace/baseplate"
+import { Badge, Button, Input, SegmentedControl, Select, Switch, dotted, Dot, capFirst } from "@gogetspace/baseplate"
 import { AreaChart, BarList, StatTile } from "@/components/account/charts"
 import { PanelEmpty, PanelHeader, PanelPage, PanelSection } from "@/components/account/panel"
 import { cn } from "@gogetspace/baseplate/cn"
@@ -77,8 +77,8 @@ export function FeedbackPage() {
       />
 
       <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">
-        <StatTile label="Answers · 30 days" value={String(last30.length)} delta={prev30.length ? last30.length / prev30.length - 1 : null} />
-        <StatTile label="Rated Good · 30 days" value={`${Math.round(share(last30, "good") * 100)}%`} />
+        <StatTile label={dotted("Answers · 30 days")} value={String(last30.length)} delta={prev30.length ? last30.length / prev30.length - 1 : null} />
+        <StatTile label={dotted("Rated Good · 30 days")} value={`${Math.round(share(last30, "good") * 100)}%`} />
         <StatTile label="Answered after first build" value={`${Math.min(100, Math.round((last30.length / Math.max(1, builds30)) * 100))}%`} />
         <StatTile label="Open to research" value={String(optedIn.length)} />
       </div>
@@ -88,7 +88,7 @@ export function FeedbackPage() {
           <RatingSplit items={feedback} />
           <p className="type-caption text-fg-tertiary">All {feedback.length} answers. People who haven&apos;t signed up yet are included — most first builds happen before sign-up.</p>
         </PanelSection>
-        <PanelSection title="Rated Good · % over the previous 4 weeks" className="xl:col-span-2">
+        <PanelSection title={dotted("Rated Good · % over the previous 4 weeks")} className="xl:col-span-2">
           <AreaChart points={weeks} label="Share rated Good, 4-week window" unit="% Good" height={200} />
         </PanelSection>
       </div>
@@ -123,7 +123,7 @@ export function FeedbackPage() {
               { value: "bad", label: "Bad" },
             ]}
           />
-          <Switch label={`Open to research${waiting.length ? ` · ${waiting.length} not contacted` : ""}`} checked={researchOnly} onCheckedChange={setResearchOnly} className="md:ml-auto" />
+          <Switch label={dotted(`Open to research${waiting.length ? ` · ${waiting.length} not contacted` : ""}`)} checked={researchOnly} onCheckedChange={setResearchOnly} className="md:ml-auto" />
         </FilterBar>
 
         {rows.length === 0 ? (
@@ -172,7 +172,7 @@ function FeedbackRow({ f }: { f: Feedback }) {
         <div className="flex flex-wrap items-center gap-2">
           <Badge tone={RATING[f.rating].tone}>{RATING[f.rating].label}</Badge>
           <span className="min-w-0 truncate type-label-md text-fg-primary">{f.siteName}</span>
-          <span className="type-caption text-fg-tertiary">· {minutesLabel(ageMin(f))}</span>
+          <span className="type-caption text-fg-tertiary"><Dot />{capFirst(minutesLabel(ageMin(f)))}</span>
           {f.at && (
             <Badge tone="brand" dot={false}>
               New
@@ -195,7 +195,7 @@ function FeedbackRow({ f }: { f: Feedback }) {
           ) : (
             f.name
           )}
-          {f.email && ` · ${f.email}`}
+          {dotted(f.email && ` · ${f.email}`)}
         </p>
       </div>
       <div className="flex shrink-0 flex-col gap-2 md:w-[220px]">

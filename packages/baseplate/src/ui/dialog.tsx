@@ -4,6 +4,7 @@ import type { ReactNode } from "react"
 import { Dialog as D } from "radix-ui"
 import { X } from "lucide-react"
 import { cn } from "../cn"
+import { dotted } from "./dot"
 
 /** Dimmed, blurred backdrop shared by every modal surface (dialogs, drawers, the review sheet). */
 export const overlayClass =
@@ -49,7 +50,7 @@ export function DialogContent({
         <div className="flex shrink-0 items-start gap-3 px-6 pb-2 pt-6 max-sm:px-4 max-sm:pt-3">
           <div className="flex min-w-0 flex-1 flex-col gap-2">
             <D.Title className="type-h4 text-fg-primary">{title}</D.Title>
-            {description ? <D.Description className="type-body-md text-fg-secondary">{description}</D.Description> : <D.Description className="sr-only">{title}</D.Description>}
+            {description ? <D.Description className="type-body-md text-fg-secondary">{dotted(description)}</D.Description> : <D.Description className="sr-only">{title}</D.Description>}
           </div>
           <D.Close aria-label="Close" className="-mr-1 grid size-8 shrink-0 place-items-center rounded-sm text-fg-secondary hover:bg-subtle focus-visible:outline-none focus-visible:focus-ring">
             <X aria-hidden className="size-5" />

@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } f
 import { WEEKDAYS_SHORT, formatTime, fromMinutes, toMinutes, type Booking, type WeekHours } from "@gogetspace/modules"
 import { isoDate } from "@gogetspace/modules/mock"
 import { cn } from "@gogetspace/baseplate/cn"
+import { dotted } from "@gogetspace/baseplate"
 
 const HOUR_PX = 56
 /** how far the pointer moves before a press on a booking becomes a drag */
@@ -235,7 +236,7 @@ export function WeekCalendar({
                         <span className={cn("truncate type-label-sm text-fg-primary", short && "shrink-0")}>{b.name}</span>
                         <span className="truncate type-caption text-fg-secondary">
                           {formatTime(b.start)}
-                          {!short && ` · ${b.type}`}
+                          {dotted(!short && ` · ${b.type}`)}
                         </span>
                       </button>
                     )

@@ -1,6 +1,6 @@
 "use client"
 
-import { Badge, Button, Table, TableBody, TableCell, TableHead, TableHeaderCell, TableRow } from "@gogetspace/baseplate"
+import { Badge, Button, Table, TableBody, TableCell, TableHead, TableHeaderCell, TableRow, dotted, Dot, capFirst } from "@gogetspace/baseplate"
 import { StatTile } from "@/components/account/charts"
 import { PanelHeader, PanelPage, PanelSection } from "@/components/account/panel"
 import { cn } from "@gogetspace/baseplate/cn"
@@ -32,7 +32,7 @@ export function SystemPage() {
       <div className="grid grid-cols-2 gap-3 xl:grid-cols-5">
         <StatTile label="Waiting in queue" value={String(QUEUE.waiting)} />
         <StatTile label="Running now" value={String(QUEUE.running)} />
-        <StatTile label="Failed · last hour" value={String(QUEUE.failedLastHour)} />
+        <StatTile label={dotted("Failed · last hour")} value={String(QUEUE.failedLastHour)} />
         <StatTile label="Page build p50" value={`${QUEUE.p50} s`} />
         <StatTile label="Page build p95" value={`${QUEUE.p95} s`} />
       </div>
@@ -47,7 +47,7 @@ export function SystemPage() {
                 <span className={cn("type-caption", s.status === "operational" ? "text-status-success-text" : "text-status-warning-text")}>{LABEL[s.status]}</span>
               </span>
               <span className="type-caption text-fg-tertiary">
-                {s.role} · {s.latency}
+                {s.role}<Dot />{capFirst(s.latency)}
               </span>
               {s.note && <span className="type-body-sm text-fg-secondary">{s.note}</span>}
             </li>
@@ -74,7 +74,7 @@ export function SystemPage() {
                   <span className="block max-w-[240px] truncate">{sites.find((s) => s.id === g.siteId)?.name}</span>
                 </TableCell>
                 <TableCell className="min-w-[240px] whitespace-normal">
-                  <span className="font-mono text-[13px] text-fg-secondary">{g.id}</span> · {g.error}
+                  <span className="font-mono text-[13px] text-fg-secondary">{g.id}</span><Dot />{capFirst(g.error)}
                 </TableCell>
               </TableRow>
             ))}

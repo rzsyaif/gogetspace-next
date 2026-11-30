@@ -2,6 +2,7 @@ import type { ReactNode } from "react"
 import { Check, Star } from "lucide-react"
 import type { PeekMap, Project, ToolId, WidgetSize } from "@gogetspace/modules"
 import { cn } from "@gogetspace/baseplate/cn"
+import { dotted, Dot, capFirst } from "@gogetspace/baseplate"
 
 /* ---------- building blocks ---------- */
 
@@ -10,7 +11,7 @@ function Stat({ value, label, tone, big }: { value: ReactNode; label?: ReactNode
   return (
     <p className="flex min-w-0 flex-col gap-0.5">
       <span className={cn("truncate text-fg-primary tabular-nums", big ? "type-h2 @max-[799px]:type-h3" : "type-h3 @max-[799px]:type-h4")}>{value}</span>
-      {label && <span className={cn("truncate type-body-sm", tone === "good" ? "text-status-success-text" : "text-fg-secondary")}>{label}</span>}
+      {label && <span className={cn("truncate type-body-sm", tone === "good" ? "text-status-success-text" : "text-fg-secondary")}>{dotted(label)}</span>}
     </p>
   )
 }
@@ -139,7 +140,7 @@ export function WidgetContent({ tool, size, data, project }: { tool: ToolId; siz
       const d = data as PeekMap["appointments"] | undefined
       if (!d || d.today === 0) return <Empty>Bookings from your website will show up here.</Empty>
       const next = d.next[0]
-      if (small) return <Stat value={d.today} label={next ? `Next ${next.time} · ${next.name}` : "today"} />
+      if (small) return <Stat value={d.today} label={dotted(next ? `Next ${next.time} · ${next.name}` : "today")} />
       const rows = d.next.slice(0, large ? 5 : 2).map((a) => ({ key: a.time, lead: a.time, main: a.name, side: large ? a.what : undefined }))
       if (!large) return <Split left={<Stat value={d.today} label="today" />} right={<Rows rows={rows} />} />
       return (
@@ -157,7 +158,7 @@ export function WidgetContent({ tool, size, data, project }: { tool: ToolId; siz
       if (!large) return <Split left={<Stat value={money(d.thisMonth)} label="this month" />} right={chart} />
       return (
         <div className="flex flex-col gap-4">
-          <Stat value={money(d.thisMonth)} label={d.pending ? `this month · ${d.pending} waiting to be paid` : "this month"} big />
+          <Stat value={money(d.thisMonth)} label={dotted(d.pending ? `this month · ${d.pending} waiting to be paid` : "this month")} big />
           {chart}
           {d.recent && <Rows rows={d.recent.slice(0, 2).map((p) => ({ key: p.name + p.amount, main: p.name, side: money(p.amount) }))} />}
         </div>
@@ -174,7 +175,7 @@ export function WidgetContent({ tool, size, data, project }: { tool: ToolId; siz
           </span>
           <span className="truncate type-body-sm text-fg-secondary">
             {small ? `${n(d.total)} reviews` : `${n(d.total)} reviews`}
-            {d.newThisWeek > 0 && !small && <span className="text-status-success-text"> · {d.newThisWeek} new</span>}
+            {d.newThisWeek > 0 && !small && <span className="text-status-success-text"><Dot />{capFirst(d.newThisWeek)} new</span>}
           </span>
         </div>
       )
@@ -274,7 +275,7 @@ export function WidgetContent({ tool, size, data, project }: { tool: ToolId; siz
       const d = data as PeekMap["campaigns"] | undefined
       if (!d || d.active === 0) return <Empty>No campaign running. A check-up reminder is a good first one.</Empty>
       const top = d.list?.[0]
-      if (small) return <Stat value={d.active} label={top ? `active · ${top.openRate}% opened` : "active"} />
+      if (small) return <Stat value={d.active} label={dotted(top ? `active · ${top.openRate}% opened` : "active")} />
       const list = (d.list ?? []).slice(0, large ? 3 : 1)
       const meters = (
         <ul className="flex flex-col gap-3">
@@ -348,7 +349,7 @@ export function WidgetContent({ tool, size, data, project }: { tool: ToolId; siz
         )
       return (
         <div className="flex flex-col gap-4">
-          <Stat value={`${d.usedGb} GB`} label={`of ${d.totalGb} GB · ${n(d.files)} files`} big />
+          <Stat value={`${d.usedGb} GB`} label={dotted(`of ${d.totalGb} GB · ${n(d.files)} files`)} big />
           {meter}
           {d.byType && <Rows rows={d.byType.map((t) => ({ key: t.label, main: t.label, side: `${t.gb} GB` }))} />}
         </div>
@@ -376,7 +377,7 @@ export function WidgetContent({ tool, size, data, project }: { tool: ToolId; siz
     case "estimates": {
       const d = data as PeekMap["estimates"] | undefined
       if (!d || d.open === 0) return <Empty>Quote requests for bigger treatments will show up here.</Empty>
-      const stat = <Stat value={d.open} label={`open · ${d.awaitingReply} awaiting reply`} big={large} />
+      const stat = <Stat value={d.open} label={dotted(`open · ${d.awaitingReply} awaiting reply`)} big={large} />
       if (!large || !d.list?.length) return stat
       return (
         <Listed
@@ -386,7 +387,7 @@ export function WidgetContent({ tool, size, data, project }: { tool: ToolId; siz
               items={d.list.slice(0, 3).map((e) => ({
                 key: e.name + e.matter,
                 title: e.name,
-                detail: e.amount ? `${e.matter} · ${money(e.amount)}` : e.matter,
+                detail: dotted(e.amount ? `${e.matter} · ${money(e.amount)}` : e.matter),
                 side: e.status === "awaiting" ? "Awaiting reply" : "Draft",
                 tone: e.status === "awaiting" ? "warn" : "muted",
               }))}
@@ -398,7 +399,7 @@ export function WidgetContent({ tool, size, data, project }: { tool: ToolId; siz
     case "locations": {
       const d = data as PeekMap["locations"] | undefined
       if (!d) return <Empty>Add your branches, each with its own hours.</Empty>
-      const stat = <Stat value={d.count} label={`branches · busiest: ${d.busiest}`} big={large} />
+      const stat = <Stat value={d.count} label={dotted(`branches · busiest: ${d.busiest}`)} big={large} />
       if (!large || !d.list?.length) return stat
       const STATUS = { open: ["Open", "good"], closing: ["Closing soon", "warn"], closed: ["Closed", "muted"] } as const
       return (
@@ -426,24 +427,24 @@ export function WidgetContent({ tool, size, data, project }: { tool: ToolId; siz
     case "sequences": {
       const d = data as PeekMap["sequences"] | undefined
       if (!d || d.running === 0) return <Empty>Follow-ups that send themselves after a visit.</Empty>
-      const stat = <Stat value={d.running} label={`running · ${n(d.enrolled)} people`} big={large} />
+      const stat = <Stat value={d.running} label={dotted(`running · ${n(d.enrolled)} people`)} big={large} />
       if (!large || !d.list?.length) return stat
       return (
         <Listed
           stat={stat}
-          items={<Items items={d.list.slice(0, 3).map((q) => ({ key: q.name, title: q.name, detail: `${q.steps} messages · ${n(q.people)} people in it`, side: `${q.sentToday} sent today` }))} />}
+          items={<Items items={d.list.slice(0, 3).map((q) => ({ key: q.name, title: q.name, detail: dotted(`${q.steps} messages · ${n(q.people)} people in it`), side: `${q.sentToday} sent today` }))} />}
         />
       )
     }
     case "broadcasts": {
       const d = data as PeekMap["broadcasts"] | undefined
       if (!d || d.scheduled === 0) return <Empty>Send one message to many people at once.</Empty>
-      const stat = <Stat value={d.scheduled} label={d.next ? `scheduled · next ${d.next}` : "scheduled"} big={large} />
+      const stat = <Stat value={d.scheduled} label={dotted(d.next ? `scheduled · next ${d.next}` : "scheduled")} big={large} />
       if (!large || !d.list?.length) return stat
       return (
         <Listed
           stat={stat}
-          items={<Items items={d.list.slice(0, 3).map((b) => ({ key: b.name, title: b.name, detail: `${b.channel} · to ${n(b.audience)} people`, side: b.when }))} />}
+          items={<Items items={d.list.slice(0, 3).map((b) => ({ key: b.name, title: b.name, detail: dotted(`${b.channel} · to ${n(b.audience)} people`), side: b.when }))} />}
         />
       )
     }
@@ -455,7 +456,7 @@ export function WidgetContent({ tool, size, data, project }: { tool: ToolId; siz
             <Check aria-hidden className="size-4" /> No open tickets
           </p>
         )
-      const stat = <Stat value={d.open} label={`open · oldest ${d.oldestHours}h`} big={large} />
+      const stat = <Stat value={d.open} label={dotted(`open · oldest ${d.oldestHours}h`)} big={large} />
       if (!large || !d.tickets?.length) return stat
       return (
         <Listed

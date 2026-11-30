@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, type PointerEvent as RPointerEvent } from "react"
 import { ChevronDown, ChevronsDownUp, ChevronsUpDown, CircleCheck, File, House, Lock, Maximize, Minus, MoreHorizontal, Pencil, Plus, Trash2 } from "lucide-react"
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger, IconButton, SegmentedControl, Tooltip, Badge } from "@gogetspace/baseplate"
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger, IconButton, SegmentedControl, Tooltip, Badge, Dot, dotted } from "@gogetspace/baseplate"
 import { cn } from "@gogetspace/baseplate/cn"
 import { flatten, sectionsOf, unlockedIds, type PageNode, type Plan } from "@/lib/bakti/sitemap"
 import { useGen } from "./gen-provider"
@@ -100,7 +100,7 @@ export function SitemapStep() {
                   </ol>
                 ) : (
                   <p className="mt-1 pl-7.5 type-caption text-fg-tertiary">
-                    {sections.length} sections planned · built when you upgrade
+                    {sections.length} sections planned<Dot />Built when you upgrade
                   </p>
                 )}
               </li>
@@ -112,7 +112,7 @@ export function SitemapStep() {
         <div className="sticky bottom-0 z-10 flex flex-wrap items-center gap-x-3 gap-y-2 rounded-b-lg border-t border-line-default bg-surface p-3 lg:static">
           <p className="flex min-w-[140px] flex-1 flex-col">
             <strong className="type-label-md whitespace-nowrap text-fg-primary">
-              {pages.length} {pages.length === 1 ? "page" : "pages"} · {sectionCount} sections
+              {pages.length} {pages.length === 1 ? "page" : "pages"}<Dot />{sectionCount} sections
             </strong>
             <span className="type-caption text-fg-tertiary">{locked > 0 ? `${locked} locked until you upgrade` : "Every page is included"}</span>
           </p>
@@ -207,7 +207,7 @@ function MapView({ root, nodeProps, allExpanded, onToggleAll }: { root: PageNode
         <IconButton aria-label="Zoom in" shape="round" onClick={() => zoom(1.15)}><Plus /></IconButton>
         <IconButton aria-label="Fit to screen" shape="round" onClick={fit}><Maximize /></IconButton>
       </div>
-      <p className="absolute bottom-4 left-4 hidden type-caption text-fg-tertiary sm:block">Drag to move · ⌘/Ctrl + scroll to zoom</p>
+      <p className="absolute bottom-4 left-4 hidden type-caption text-fg-tertiary sm:block">Drag to move<Dot />⌘/Ctrl + scroll to zoom</p>
     </div>
   )
 }
@@ -238,7 +238,7 @@ function TreeNode({ node, ...p }: { node: PageNode } & NodeProps) {
                 aria-expanded={open}
                 className="-ml-1 flex items-center gap-0.5 rounded-sm px-1 type-caption text-fg-tertiary hover:bg-subtle hover:text-fg-primary"
               >
-                {sections.length} sections{included ? "" : " · locked"}
+                {sections.length} sections{dotted(included ? "" : " · locked")}
                 <ChevronDown className={cn("size-3.5 transition-transform", open && "rotate-180")} />
               </button>
             </span>

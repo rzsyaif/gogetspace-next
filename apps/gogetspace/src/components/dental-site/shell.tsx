@@ -12,6 +12,7 @@ import { decodeConfig, encodeConfig, type DentalConfig } from "@/lib/playbooks/s
 import { siteFontVars } from "@/components/bakti-site/site-fonts"
 import { container, themeVars } from "@/components/bakti-site/ui"
 import { EditBridge } from "@/components/bakti-site/edit-bridge"
+import { dotted } from "@gogetspace/baseplate"
 
 interface DentalCtx {
   c: DentalConfig
@@ -144,7 +145,7 @@ export function DentalShell({ theme, slug, children }: { theme: SiteTheme; slug:
               </div>
               <div className="flex flex-col gap-2 text-[14px]">
                 <span className="flex items-start gap-2"><MapPin className="mt-0.5 size-4 shrink-0" /> {value.address}</span>
-                <span className="flex items-start gap-2"><Clock className="mt-0.5 size-4 shrink-0" /> {value.hours}</span>
+                <span className="flex items-start gap-2"><Clock className="mt-0.5 size-4 shrink-0" /> {dotted(value.hours)}</span>
                 <a href={`tel:${phone}`} className="flex items-center gap-2 hover:text-white"><Phone className="size-4" /> {phone}</a>
                 <span className="flex items-center gap-2"><Mail className="size-4" /> {c.demo ? "hello@rahmadental.my" : "[Your email]"}</span>
               </div>

@@ -10,6 +10,7 @@ import { siteTreatments } from "@/lib/playbooks/site-config"
 import { Card, Eyebrow, FieldLabel, H, PageHero, SButton, Section, container, inputClass } from "@/components/bakti-site/ui"
 import { DentalHero, initials, trustItems } from "./hero"
 import { DLink, useDental } from "./shell"
+import { dotted } from "@gogetspace/baseplate"
 
 /* ---------------- shared bits ---------------- */
 
@@ -67,7 +68,7 @@ function Dentists({ limit }: { limit?: number }) {
             <H as="h3" className="text-[19px]">
               {p.name}
             </H>
-            <p className="text-[14px] font-medium text-(--s-primary)">{p.role}</p>
+            <p className="text-[14px] font-medium text-(--s-primary)">{dotted(p.role)}</p>
             <p className="text-[15px] text-(--s-muted)">{p.focus}</p>
             <p className="mt-1 text-[13px] text-(--s-muted)">
               {DENTIST.market.registration}: {p.reg ?? "[added by the clinic]"}
@@ -281,7 +282,7 @@ export function DentalHome() {
             <H className="text-[32px] sm:text-[40px]">Hours and location</H>
             <ul className="flex flex-col gap-3 text-[16px]">
               <li className="flex items-start gap-3"><MapPin className="mt-1 size-5 shrink-0 text-(--s-primary)" /> {address}</li>
-              <li className="flex items-start gap-3"><Clock className="mt-1 size-5 shrink-0 text-(--s-primary)" /> {hours}</li>
+              <li className="flex items-start gap-3"><Clock className="mt-1 size-5 shrink-0 text-(--s-primary)" /> {dotted(hours)}</li>
               <li className="flex items-start gap-3"><Phone className="mt-1 size-5 shrink-0 text-(--s-primary)" /> {phone}</li>
             </ul>
             <div className="flex flex-wrap gap-3">
@@ -476,7 +477,7 @@ export function ContactPage() {
           <div className="flex flex-col gap-6">
             <ul className="flex flex-col gap-3 text-[16px]">
               <li className="flex items-start gap-3"><MapPin className="mt-1 size-5 shrink-0 text-(--s-primary)" /> {address}</li>
-              <li className="flex items-start gap-3"><Clock className="mt-1 size-5 shrink-0 text-(--s-primary)" /> {hours}</li>
+              <li className="flex items-start gap-3"><Clock className="mt-1 size-5 shrink-0 text-(--s-primary)" /> {dotted(hours)}</li>
               <li className="flex items-start gap-3"><Phone className="mt-1 size-5 shrink-0 text-(--s-primary)" /> {phone}</li>
               <li className="flex items-start gap-3"><MessageCircle className="mt-1 size-5 shrink-0 text-(--s-primary)" /> {whatsapp}</li>
             </ul>
@@ -779,7 +780,7 @@ export function LegalPage({ kind }: { kind: "privacy" | "terms" }) {
         ]
   return (
     <>
-      <PageHero eyebrow="Legal" title={kind === "privacy" ? "Privacy Policy" : "Terms and Conditions"} intro={`${c.name} · last updated November 2026`} />
+      <PageHero eyebrow="Legal" title={kind === "privacy" ? "Privacy Policy" : "Terms and Conditions"} intro={dotted(`${c.name} · last updated November 2026`)} />
       <Section>
         <div className="flex max-w-3xl flex-col gap-8">
           {sections.map(([h, p]) => (

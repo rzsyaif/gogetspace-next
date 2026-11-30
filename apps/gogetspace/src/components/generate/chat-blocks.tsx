@@ -23,7 +23,7 @@ import {
   X,
   Zap,
 } from "lucide-react"
-import { Alert, Badge, Button, Checkbox, Chip, Field, Input, Step, StepList, Textarea } from "@gogetspace/baseplate"
+import { Alert, Badge, Button, Checkbox, Chip, Field, Input, Step, StepList, Textarea, dotted } from "@gogetspace/baseplate"
 import { cn } from "@gogetspace/baseplate/cn"
 import { flatten } from "@/lib/bakti/sitemap"
 import { BUSINESS_MATCHES, SHARPEN_INTRO, searchOf, siteName, type ArtifactKey, type FeedbackAnswer, type Msg, type Run, type Task } from "@/lib/generation/state"
@@ -186,7 +186,7 @@ function PlanBlock({ run, compact }: { run: Run; compact?: boolean }) {
         ) : (
           <p className="type-label-sm text-fg-secondary" aria-live="polite">
             {done}/{run.tasks.length} tasks
-            {isCurrent && run.status === "waiting" && s.pb && " · waiting for you"}
+            {dotted(isCurrent && run.status === "waiting" && s.pb && " · waiting for you")}
           </p>
         )}
         {(!finished || open) && (
@@ -389,7 +389,7 @@ function BuildBlock({ run }: { run: Run }) {
     <div className="flex flex-col gap-4">
       <p className="type-label-sm text-fg-secondary" aria-live="polite">
         {run.status === "done" ? `${run.tasks.length} tasks done` : `${done}/${run.tasks.length} tasks`}
-        {run.status === "paused" && " · paused"}
+        {dotted(run.status === "paused" && " · paused")}
       </p>
       <TaskList run={run}>
         {(t) =>

@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from "react"
 import Link from "next/link"
 import { ArrowLeft, ArrowUpRight, CalendarClock, CalendarSync, Check, ChevronLeft, ChevronRight, ListChecks, Mail } from "lucide-react"
-import { Alert, Button, Dialog, DialogContent, IconButton, RadioCard, Select, Toast } from "@gogetspace/baseplate"
+import { Alert, Button, Dialog, DialogContent, IconButton, RadioCard, Select, Toast, dotted, Dot } from "@gogetspace/baseplate"
 import { HOURS_PRESETS, WEEKDAYS_SHORT, bookingRef, describeWeek, formatLength, formatTime, fromMinutes, toMinutes, type AppointmentSettings, type Booking, type BookingType, type Project, type WeekHours } from "@gogetspace/modules"
 import { keys, useShared } from "@/lib/shared"
 import { crmClientByName, crmData, logToCrm } from "@/lib/crm-link"
@@ -193,7 +193,7 @@ function MoveConfirm({ move, onClose, onMove }: { move: { b: Booking; date: stri
     <Dialog open onOpenChange={(o) => !o && onClose()}>
       <DialogContent
         title={`Move ${b.name}'s booking?`}
-        description={`${b.type} · ${formatLength(b.minutes)}`}
+        description={dotted(`${b.type} · ${formatLength(b.minutes)}`)}
         footer={
           <div className="flex w-full flex-col-reverse gap-2 sm:flex-row sm:justify-end [&>*]:max-sm:w-full">
             <Button variant="secondary" onClick={onClose}>
@@ -278,7 +278,7 @@ function BookingBody({ b, crmOf, freeDays, freeSlots, onClose, onConfirm, onCanc
         <div className="flex items-center justify-between gap-3 rounded-md border border-line-default px-4 py-3">
           <div className="flex min-w-0 flex-col gap-0.5">
             <span className="type-caption text-fg-tertiary">In your CRM</span>
-            <span className="truncate type-body-md text-fg-primary">{crm.line}</span>
+            <span className="truncate type-body-md text-fg-primary">{dotted(crm.line)}</span>
           </div>
           <Link href={crm.href} className="flex shrink-0 items-center gap-1 rounded-sm type-label-md text-fg-link hover:underline focus-visible:outline-none focus-visible:focus-ring">
             Open in CRM <ArrowUpRight aria-hidden className="size-4" />
@@ -452,7 +452,7 @@ export function AppointmentsApp({ project, initial }: { project: Project; initia
         <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b border-line-default bg-surface px-4 py-2 max-md:hidden sm:px-5">
           <p className="type-body-sm text-fg-secondary">
             <span className="font-medium text-fg-primary">{bookings.length} booked</span> this week
-            {pending > 0 && <> · {pending} waiting for you to confirm</>}
+            {pending > 0 && <><Dot />{pending} waiting for you to confirm</>}
           </p>
           <Legend />
         </div>

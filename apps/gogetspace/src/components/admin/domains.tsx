@@ -21,6 +21,7 @@ import {
   TableHead,
   TableHeaderCell,
   TableRow,
+  Dot,
 } from "@gogetspace/baseplate"
 import { StatTile } from "@/components/account/charts"
 import { PanelHeader, PanelPage } from "@/components/account/panel"
@@ -79,7 +80,7 @@ export function DomainsAdminPage() {
         <TableHead>
           <tr>
             <TableHeaderCell>Domain</TableHeaderCell>
-            <TableHeaderCell>Client · website</TableHeaderCell>
+            <TableHeaderCell>Client<Dot />Website</TableHeaderCell>
             <TableHeaderCell>Status</TableHeaderCell>
             <TableHeaderCell>Source</TableHeaderCell>
             <TableHeaderCell>Expires</TableHeaderCell>

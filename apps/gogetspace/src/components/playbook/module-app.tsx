@@ -2,7 +2,7 @@
 
 import Link from "next/link"
 import { ArrowLeft, Check, Inbox } from "lucide-react"
-import { Badge, Button, Logo } from "@gogetspace/baseplate"
+import { Badge, Button, Logo, Dot, capFirst } from "@gogetspace/baseplate"
 import { EnquiriesPanel } from "@/components/account/enquiries"
 import { PanelPage } from "@/components/account/panel"
 import { useSite } from "@/lib/account/store"
@@ -32,7 +32,7 @@ export function ModuleApp({ siteId, module }: { siteId: string; module: string }
         <span className="flex min-w-0 flex-1 items-center gap-2">
           <Icon className="size-5 shrink-0 text-fg-secondary" strokeWidth={1.5} aria-hidden />
           <span className="truncate type-label-lg text-fg-primary">{name}</span>
-          <span className="hidden truncate type-body-sm text-fg-tertiary sm:inline">· {siteName}</span>
+          <span className="hidden truncate type-body-sm text-fg-tertiary sm:inline"><Dot />{capFirst(siteName)}</span>
         </span>
         <Button asChild size="sm" variant="secondary" leadingIcon={<ArrowLeft />}>
           <Link href={back}>

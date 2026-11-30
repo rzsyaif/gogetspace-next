@@ -2,7 +2,7 @@
 
 import { useState, type ReactNode } from "react"
 import { ArrowUpRight, Check, FlaskConical, Inbox, Plus, Rocket, Sparkles, Trash2 } from "lucide-react"
-import { Alert, Badge, Button } from "@gogetspace/baseplate"
+import { Alert, Badge, Button, dotted } from "@gogetspace/baseplate"
 import { PanelHeader, PanelSection } from "@/components/account/panel"
 import { cn } from "@gogetspace/baseplate/cn"
 import { DENTIST } from "@/lib/playbooks/dentist"
@@ -194,7 +194,7 @@ export function ModulesPanel({
         </div>
         {api && (
           <p className="type-body-sm text-fg-tertiary">
-            Always included free: {coreModules(book).filter((m) => m.id !== "inbox").map((m) => m.name).join(" · ")}
+            Always included free: {dotted(coreModules(book).filter((m) => m.id !== "inbox").map((m) => m.name).join(" · "))}
           </p>
         )}
       </PanelSection>

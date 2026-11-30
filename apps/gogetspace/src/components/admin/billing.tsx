@@ -23,6 +23,9 @@ import {
   TabsContent,
   TabsList,
   TabsTrigger,
+  dotted,
+  Dot,
+  capFirst,
 } from "@gogetspace/baseplate"
 import { BarList, StatTile } from "@/components/account/charts"
 import { PanelHeader, PanelPage, PanelSection } from "@/components/account/panel"
@@ -30,6 +33,7 @@ import { PLANS, planInfo } from "@/lib/plans"
 import { fmtDate, mrrOf, usd, type Payment } from "@/lib/admin/data"
 import { adminActions, showToast, useAdmin } from "@/lib/admin/store"
 import { FilterBar, PaymentBadge, PlanBadge, ReasonDialog, SubStatusBadge } from "./common"
+import type { ReactNode } from "react"
 
 type Tab = "subscriptions" | "payments" | "failed"
 
@@ -58,7 +62,7 @@ export function BillingPage() {
       <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">
         <StatTile label="MRR" value={usd(mrr)} />
         <StatTile label="ARR (MRR × 12)" value={usd(mrr * 12)} />
-        <StatTile label="Collected · 30 days" value={usd(revenue30)} />
+        <StatTile label={dotted("Collected · 30 days")} value={usd(revenue30)} />
         <StatTile label="Past due" value={usd(pastDue)} className={pastDue ? "border-status-error-border" : undefined} />
       </div>
 
@@ -75,14 +79,14 @@ export function BillingPage() {
         </PanelSection>
         <PanelSection title="Other revenue">
           <dl className="flex flex-col gap-3 type-body-sm">
-            <Row label="Domain sales · all time" value={usd(domainRevenue)} />
-            <Row label="Refunds · 30 days" value={usd(refunds30)} />
+            <Row label={dotted("Domain sales · all time")} value={usd(domainRevenue)} />
+            <Row label={dotted("Refunds · 30 days")} value={usd(refunds30)} />
             <Row label="Canceled this month" value={String(subscriptions.filter((s) => s.status === "canceled").length)} />
           </dl>
         </PanelSection>
         <PanelSection title="Payment provider">
           <p className="type-body-sm text-fg-secondary">Cards, invoices and payouts live with the payment provider. This console reads from it and sends refunds and retries back to it.</p>
-          <p className="type-caption text-fg-tertiary">Payouts every 2 days · USD · next payout {usd(Math.round(revenue30 / 15))}</p>
+          <p className="type-caption text-fg-tertiary">Payouts every 2 days<Dot />USD<Dot />Next payout {usd(Math.round(revenue30 / 15))}</p>
         </PanelSection>
       </div>
 
@@ -91,7 +95,7 @@ export function BillingPage() {
           <TabsList className="max-w-full overflow-x-auto [&>*]:shrink-0">
             <TabsTrigger value="subscriptions">Subscriptions</TabsTrigger>
             <TabsTrigger value="payments">Payments</TabsTrigger>
-            <TabsTrigger value="failed">Failed · {failed.length}</TabsTrigger>
+            <TabsTrigger value="failed">Failed<Dot />{failed.length}</TabsTrigger>
           </TabsList>
           <div className="md:ml-auto md:w-[300px]">
             <Input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Client, website or payment ID" aria-label="Search billing" leadingIcon={<Search />} className="h-11" />
@@ -157,11 +161,11 @@ export function BillingPage() {
               <section key={p.id} className="flex flex-col gap-3 rounded-lg border border-status-error-border bg-status-error-bg/40 p-4 sm:flex-row sm:items-center">
                 <span className="flex min-w-0 flex-1 flex-col gap-0.5">
                   <span className="type-label-md text-fg-primary">
-                    {client(p.clientId).name} · {usd(p.amount, true)}
+                    {client(p.clientId).name}<Dot />{usd(p.amount, true)}
                   </span>
                   <span className="type-body-sm text-fg-secondary">{p.description}</span>
                   <span className="type-caption text-status-error-text">
-                    {p.failure} · {fmtDate(p.daysAgo)} · retried automatically 2 times
+                    {p.failure}<Dot />{capFirst(fmtDate(p.daysAgo))}<Dot />Retried automatically 2 times
                   </span>
                 </span>
                 <div className="flex flex-wrap gap-2">
@@ -194,7 +198,7 @@ export function BillingPage() {
   )
 }
 
-function Row({ label, value }: { label: string; value: string }) {
+function Row({ label, value }: { label: ReactNode; value: string }) {
   return (
     <div className="flex justify-between gap-3">
       <dt className="text-fg-secondary">{label}</dt>
@@ -282,7 +286,7 @@ export function PaymentActions({ payment }: { payment: Payment }) {
         open={refund}
         onOpenChange={setRefund}
         title={`Refund ${usd(payment.amount, true)}?`}
-        description={`${payment.description} · ${payment.id}. The money goes back to the card in 5–10 days. The plan itself isn't changed.`}
+        description={dotted(`${payment.description} · ${payment.id}. The money goes back to the card in 5–10 days. The plan itself isn't changed.`)}
         confirmLabel="Refund"
         destructive
         onConfirm={(r) => {

@@ -9,6 +9,7 @@ import { siteAreas } from "@/lib/playbooks/law-site-config"
 import { Card, Eyebrow, FieldLabel, H, PageHero, SButton, Section, container, inputClass } from "@/components/bakti-site/ui"
 import { LawHero, initials, lawTrustItems } from "./hero"
 import { LLink, NOT_ADVICE, RELATIONSHIP, useLaw } from "./shell"
+import { dotted } from "@gogetspace/baseplate"
 
 /* ---------------- shared bits ---------------- */
 
@@ -65,7 +66,7 @@ function Lawyers({ limit }: { limit?: number }) {
             <H as="h3" className="text-[19px]">
               {p.name}
             </H>
-            <p className="text-[14px] font-medium text-(--s-primary)">{p.role}</p>
+            <p className="text-[14px] font-medium text-(--s-primary)">{dotted(p.role)}</p>
             <p className="text-[15px] text-(--s-muted)">{p.focus}</p>
             <p className="mt-1 text-[13px] text-(--s-muted)">
               {rules.registration.charAt(0).toUpperCase() + rules.registration.slice(1)}: {p.reg ?? "[added by the firm]"}
@@ -283,7 +284,7 @@ export function LawHome() {
             <H className="text-[32px] sm:text-[40px]">Hours and location</H>
             <ul className="flex flex-col gap-3 text-[16px]">
               <li className="flex items-start gap-3"><MapPin className="mt-1 size-5 shrink-0 text-(--s-primary)" /> {address}</li>
-              <li className="flex items-start gap-3"><Clock className="mt-1 size-5 shrink-0 text-(--s-primary)" /> {hours}</li>
+              <li className="flex items-start gap-3"><Clock className="mt-1 size-5 shrink-0 text-(--s-primary)" /> {dotted(hours)}</li>
               <li className="flex items-start gap-3"><Phone className="mt-1 size-5 shrink-0 text-(--s-primary)" /> {phone}</li>
             </ul>
             <div className="flex flex-wrap gap-3">
@@ -470,7 +471,7 @@ export function ContactPage() {
           <div className="flex flex-col gap-6">
             <ul className="flex flex-col gap-3 text-[16px]">
               <li className="flex items-start gap-3"><MapPin className="mt-1 size-5 shrink-0 text-(--s-primary)" /> {address}</li>
-              <li className="flex items-start gap-3"><Clock className="mt-1 size-5 shrink-0 text-(--s-primary)" /> {hours}</li>
+              <li className="flex items-start gap-3"><Clock className="mt-1 size-5 shrink-0 text-(--s-primary)" /> {dotted(hours)}</li>
               <li className="flex items-start gap-3"><Phone className="mt-1 size-5 shrink-0 text-(--s-primary)" /> {phone}</li>
               <li className="flex items-start gap-3"><MessageCircle className="mt-1 size-5 shrink-0 text-(--s-primary)" /> {whatsapp}</li>
             </ul>
@@ -554,7 +555,7 @@ export function BookPage() {
                 <label key={t.id} className={cn("flex cursor-pointer items-center gap-3 rounded-(--s-radius) border px-4 py-3", type === t.id ? "border-(--s-primary) bg-(--s-tint)" : "border-(--s-line)")}>
                   <input type="radio" name="type" checked={type === t.id} onChange={() => setType(t.id)} className="accent-(--s-primary)" />
                   <span className="flex flex-1 flex-col">
-                    <span>{t.label}</span>
+                    <span>{dotted(t.label)}</span>
                     <span className="text-[13px] text-(--s-muted)">{t.note}</span>
                   </span>
                 </label>
@@ -842,7 +843,7 @@ export function LawLegalPage({ kind }: { kind: "privacy" | "terms" }) {
         ]
   return (
     <>
-      <PageHero eyebrow="Legal" title={kind === "privacy" ? "Privacy Policy" : "Terms and Disclaimer"} intro={`${c.name} · last updated November 2026`} />
+      <PageHero eyebrow="Legal" title={kind === "privacy" ? "Privacy Policy" : "Terms and Disclaimer"} intro={dotted(`${c.name} · last updated November 2026`)} />
       <Section>
         <div className="flex max-w-3xl flex-col gap-8">
           {sections.map(([h, p]) => (
