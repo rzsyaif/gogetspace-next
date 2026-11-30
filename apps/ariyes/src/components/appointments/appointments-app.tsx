@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react"
 import Link from "next/link"
-import { ArrowLeft, ArrowUpRight, CalendarClock, CalendarSync, Check, ChevronLeft, ChevronRight, ListChecks } from "lucide-react"
+import { ArrowLeft, ArrowUpRight, CalendarClock, CalendarSync, Check, ChevronLeft, ChevronRight, ListChecks, Mail } from "lucide-react"
 import { Alert, Button, Dialog, DialogContent, IconButton, RadioCard, Select, Toast } from "@gogetspace/baseplate"
 import { HOURS_PRESETS, WEEKDAYS_SHORT, bookingRef, describeWeek, formatLength, formatTime, fromMinutes, toMinutes, type AppointmentSettings, type Booking, type BookingType, type Project, type WeekHours } from "@gogetspace/modules"
 import { keys, useShared } from "@/lib/shared"
@@ -182,6 +182,51 @@ interface BookingActions {
   onMove: (b: Booking, date: string, start: string) => void
 }
 
+/**
+ * Before a dragged booking moves: what changes, and that the client is emailed. A booking that isn't confirmed yet
+ * stays waiting for you; the email tells them the new time.
+ */
+function MoveConfirm({ move, onClose, onMove }: { move: { b: Booking; date: string; start: string } | null; onClose: () => void; onMove: () => void }) {
+  if (!move) return null
+  const { b, date, start } = move
+  return (
+    <Dialog open onOpenChange={(o) => !o && onClose()}>
+      <DialogContent
+        title={`Move ${b.name}'s booking?`}
+        description={`${b.type} · ${formatLength(b.minutes)}`}
+        footer={
+          <div className="flex w-full flex-col-reverse gap-2 sm:flex-row sm:justify-end [&>*]:max-sm:w-full">
+            <Button variant="secondary" onClick={onClose}>
+              Keep the old time
+            </Button>
+            <Button leadingIcon={<CalendarSync />} onClick={onMove}>
+              Move and send email
+            </Button>
+          </div>
+        }
+      >
+        <div className="flex flex-col gap-4">
+          <dl className="grid grid-cols-[auto_1fr] items-baseline gap-x-4 gap-y-2 rounded-md border border-line-default bg-subtle px-4 py-3">
+            <dt className="type-label-sm text-fg-tertiary">From</dt>
+            <dd className="type-body-md text-fg-secondary line-through decoration-fg-tertiary">
+              {when(b.date, b.start)} – {formatTime(endOf(b))}
+            </dd>
+            <dt className="type-label-sm text-fg-tertiary">To</dt>
+            <dd className="type-label-lg text-fg-primary">
+              {when(date, start)} – {formatTime(endOf({ start, minutes: b.minutes }))}
+            </dd>
+          </dl>
+          <Alert tone="info" icon={<Mail />}>
+            {b.status === "confirmed"
+              ? `We'll email ${b.name} the new time, with a link to change it if it doesn't suit them.`
+              : `${b.name} is still waiting for you to confirm. We'll email them the new time; the booking stays unconfirmed until you confirm it.`}
+          </Alert>
+        </div>
+      </DialogContent>
+    </Dialog>
+  )
+}
+
 /** one booking's details, or its reschedule step */
 function BookingBody({ b, crmOf, freeDays, freeSlots, onClose, onConfirm, onCancel, onMove }: BookingActions & { b: Booking }) {
   const crm = crmOf(b)
@@ -272,6 +317,8 @@ export function AppointmentsApp({ project, initial }: { project: Project; initia
   const [offset, setOffset] = useState(0)
   const [dayIndex, setDayIndex] = useState<number | null>(null)
   const [open, setOpen] = useState<Booking | null>(null)
+  /** a drop waiting for the owner to confirm the move (and the email it sends) */
+  const [dropped, setDropped] = useState<{ b: Booking; date: string; start: string } | null>(null)
   const [sharedEdits, setEdits] = useShared<Edits>(keys.bookings(project.id), () => ({}))
   const edits = sharedEdits ?? {}
   const [toast, setToast] = useState<{ message: string; undo?: () => void } | null>(null)
@@ -321,7 +368,7 @@ export function AppointmentsApp({ project, initial }: { project: Project; initia
     })
   }
   const move = (b: Booking, date: string, start: string) => {
-    edit(b, { ...b, date, start }, `Moved ${b.name} to ${when(date, start)}`, `Moved ${b.type} to ${when(date, start)}`)
+    edit(b, { ...b, date, start }, `Moved ${b.name} to ${when(date, start)} · email sent`, `Moved ${b.type} to ${when(date, start)}, emailed the new time`)
     setOpen(null)
   }
 
@@ -439,7 +486,7 @@ export function AppointmentsApp({ project, initial }: { project: Project; initia
             snap={settings.slotMinutes}
             canPlace={canPlace}
             onOpen={setOpen}
-            onMove={move}
+            onMove={(b, date, start) => setDropped({ b, date, start })}
           />
         </div>
         {/* phones: the legend sits at the bottom of the screen, under the calendar */}
@@ -467,6 +514,14 @@ export function AppointmentsApp({ project, initial }: { project: Project; initia
           setOpen(null)
         }}
         onMove={move}
+      />
+      <MoveConfirm
+        move={dropped}
+        onClose={() => setDropped(null)}
+        onMove={() => {
+          if (dropped) move(dropped.b, dropped.date, dropped.start)
+          setDropped(null)
+        }}
       />
       <div aria-live="polite" className="pointer-events-none fixed inset-x-0 bottom-6 z-50 flex justify-center px-4 max-md:bottom-16">
         {toast && (
