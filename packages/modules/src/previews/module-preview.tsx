@@ -2,7 +2,7 @@
 
 import { Check, ChevronLeft, ImageIcon, Lock, MessageCircle, Phone, Star } from "lucide-react"
 import { cn } from "@gogetspace/baseplate/cn"
-import type { Showcase } from "@/lib/playbooks/module-showcase"
+import type { Showcase } from "../showcase"
 
 /**
  * A picture of a module, drawn rather than photographed: what customers see on the site (in a phone), and what

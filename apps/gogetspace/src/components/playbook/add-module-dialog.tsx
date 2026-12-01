@@ -7,9 +7,8 @@ import { cn } from "@gogetspace/baseplate/cn"
 import { bringsWith, moduleById, type Decision } from "@/lib/playbooks/engine"
 import type { Playbook } from "@/lib/playbooks/types"
 import type { ModulesApi } from "@/components/generate/editor-site"
-import { showcaseOf } from "@/lib/playbooks/module-showcase"
-import { ModulePreview } from "./module-preview"
-import { BookingFlowPreview } from "./previews/booking-flow"
+import { showcaseOf } from "@gogetspace/modules"
+import { BookingFlowPreview, ModulePreview } from "@gogetspace/modules/previews"
 import { MODULE_ICON } from "./recommended-tools"
 
 export interface AddBilling {

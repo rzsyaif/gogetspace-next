@@ -106,7 +106,8 @@ export function getCrm(projectId: string, now: Date): CrmData {
     }
   }
   const data: CrmData = {
-    settings: { stages: STAGE_PRESETS[rahma ? "dentist" : "general"], quietDays: 7, companies: rahma, auto: { website: true, appointments: true } },
+    // Rahma's CRM has been running for months; any other project just added it, so it asks its first questions
+    settings: { setUp: rahma, stages: STAGE_PRESETS[rahma ? "dentist" : "general"], quietDays: 7, companies: rahma, auto: { website: true, appointments: true } },
     clients,
     companies: rahma ? COMPANIES : [],
     enquiries,

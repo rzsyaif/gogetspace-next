@@ -8,8 +8,10 @@ import { Badge, Button, Card } from "@gogetspace/baseplate"
 import { cn } from "@gogetspace/baseplate/cn"
 import { DEFAULT_TOOLS, TOOLS, toolById, type HomeLayout, type Peeks, type Project, type Tool, type ToolId, type WidgetSize } from "@gogetspace/modules"
 import { WidgetContent } from "./widget-content"
+import { AddToolDialog } from "./add-tool-dialog"
 import { ToolGlyph, ToolIcon } from "./tool-icon"
 import { useHomeLayout } from "./home-layout"
+import { keys, useShared } from "@/lib/shared"
 
 /** the home screen's order: what a practice checks first, settings last */
 const HOME_ORDER: ToolId[] = [
@@ -193,7 +195,8 @@ function Widget({ tool, size, isNew, children }: { tool: Tool; size: WidgetSize;
  * the prototype (a real install goes through billing).
  */
 export function HomeTools({ project, peeks, layout, header }: { project: Project; peeks: Peeks; layout: HomeLayout; header: ReactNode }) {
-  const [installed, setInstalled] = useState<ToolId[]>(project.installed)
+  const [shared, setInstalled] = useShared<ToolId[]>(keys.installed(project.id), () => project.installed)
+  const installed = shared ?? project.installed
   const [justAdded, setJustAdded] = useState<ToolId[]>([])
   const [editing, setEditing] = useState(false)
   const home = useHomeLayout(project.id, layout)
@@ -224,6 +227,8 @@ export function HomeTools({ project, peeks, layout, header }: { project: Project
     setInstalled((x) => [...x, id])
     setJustAdded((x) => [...x, id])
   }
+  /** the tool whose Add popup is open */
+  const [adding, setAdding] = useState<ToolId | null>(null)
 
   return (
     <div className="flex flex-col gap-14">
@@ -290,7 +295,7 @@ export function HomeTools({ project, peeks, layout, header }: { project: Project
             <h2 id="add-title" className="type-h5 text-fg-primary">
               Add to {project.name}
             </h2>
-            <p className="type-body-sm text-fg-secondary">Each tool is added to this website only. It’s ready as soon as you add it.</p>
+            <p className="type-body-sm text-fg-secondary">Each tool is added to this website only.</p>
           </div>
           <ul className="grid grid-cols-1 gap-3 md:grid-cols-2">
             {available.map((tool) => (
@@ -302,7 +307,7 @@ export function HomeTools({ project, peeks, layout, header }: { project: Project
                 </span>
                 <span className="flex shrink-0 flex-col items-end gap-1.5 sm:flex-row sm:items-center sm:gap-3">
                   {tool.price != null && <span className="type-label-sm text-fg-secondary tabular-nums">${tool.price}/mo</span>}
-                  <Button size="sm" variant="secondary" leadingIcon={<Plus />} onClick={() => add(tool.id)} aria-label={`Add ${tool.name}`}>
+                  <Button size="sm" variant="secondary" leadingIcon={<Plus />} onClick={() => setAdding(tool.id)} aria-label={`Add ${tool.name}`}>
                     Add
                   </Button>
                 </span>
@@ -311,6 +316,7 @@ export function HomeTools({ project, peeks, layout, header }: { project: Project
           </ul>
         </section>
       )}
+      <AddToolDialog tool={adding} project={project} installed={installed} onClose={() => setAdding(null)} onAdd={add} />
     </div>
   )
 }

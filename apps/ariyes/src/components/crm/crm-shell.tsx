@@ -10,6 +10,7 @@ import { ToolRail } from "../app-shell"
 import { useCrm } from "./crm-store"
 import { ClientPanel } from "./client-panel"
 import { AddLead } from "./add-lead"
+import { CrmOnboarding } from "./onboarding"
 
 /** the CRM's own pages, between the app rail and the page */
 function CrmNav({ onNavigate }: { onNavigate?: () => void }) {
@@ -76,7 +77,9 @@ export function CrmHeader({ title, actions }: { title: string; actions?: ReactNo
  * Below 768px the sidebar moves into the header's menu and Add new lead becomes a floating button.
  */
 export function CrmShell({ children }: { children: ReactNode }) {
-  const { project, toast, setToast, setAddOpen } = useCrm()
+  const { project, data, toast, setToast, setAddOpen } = useCrm()
+  // a CRM that was just added asks its first questions before anything else
+  const setup = !!data && !data.settings.setUp
 
   // toasts leave on their own
   useEffect(() => {
@@ -88,21 +91,25 @@ export function CrmShell({ children }: { children: ReactNode }) {
   return (
     <div className="flex h-[calc(100svh-64px)] min-h-[480px]">
       <ToolRail project={project} />
-      <aside className="hidden w-60 shrink-0 border-r border-line-default bg-surface p-3 md:block">
-        <CrmNav />
-      </aside>
-      <main className="flex min-w-0 flex-1 flex-col">{children}</main>
+      {!setup && (
+        <aside className="hidden w-60 shrink-0 border-r border-line-default bg-surface p-3 md:block">
+          <CrmNav />
+        </aside>
+      )}
+      <main className="flex min-w-0 flex-1 flex-col">{setup ? <CrmOnboarding /> : children}</main>
 
-      <button
-        type="button"
-        aria-label="Add new lead"
-        onClick={() => setAddOpen(true)}
-        className={cn(
-          "fixed right-4 bottom-5 z-40 grid size-14 place-items-center rounded-full bg-action-primary text-fg-on-action shadow-soft-lg transition-transform duration-150 ease-out active:scale-95 focus-visible:outline-none focus-visible:focus-ring md:hidden",
-        )}
-      >
-        <Plus aria-hidden className="size-6" />
-      </button>
+      {!setup && (
+        <button
+          type="button"
+          aria-label="Add new lead"
+          onClick={() => setAddOpen(true)}
+          className={cn(
+            "fixed right-4 bottom-5 z-40 grid size-14 place-items-center rounded-full bg-action-primary text-fg-on-action shadow-soft-lg transition-transform duration-150 ease-out active:scale-95 focus-visible:outline-none focus-visible:focus-ring md:hidden",
+          )}
+        >
+          <Plus aria-hidden className="size-6" />
+        </button>
+      )}
 
       <ClientPanel />
       <AddLead />

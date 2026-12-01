@@ -375,6 +375,188 @@ export const SHOWCASE: Record<string, Showcase> = {
   },
 }
 
+/**
+ * Ariyes' add-ons for any kind of business, in plain words: what a lab, a workshop or a studio sees when it adds
+ * one. Clinics and law firms get their niche's showcase (above) where there is one.
+ */
+export const GENERAL_SHOWCASE: Record<string, Showcase> = {
+  appointments: {
+    kind: "booking",
+    about: "Customers book a time from your website, see the times you're really free, and get a confirmation straight away. A reminder goes out the day before, so fewer people forget.",
+    features: ["Choose what can be booked, and how long each takes", "Set your hours, breaks and days off", "Move or cancel a booking, and the customer is told"],
+    manage: "Ariyes › Appointments",
+    labels: {
+      site: "Book a time",
+      siteNote: "Appointment · 30 min",
+      items: ["Tue 9:30", "Tue 11:00", "Wed 2:30", "Wed 4:00", "Thu 10:00", "Fri 3:30"],
+      action: "Confirm booking",
+      app: "Appointments · This week",
+      rows: [
+        ["Aisyah R.", "Tue 9:30 · Appointment", "Confirmed"],
+        ["Daniel T.", "Tue 11:00 · Appointment", "Confirmed"],
+        ["Mei Ling", "Wed 2:30 · Long appointment", "New"],
+      ],
+    },
+  },
+  payments: {
+    kind: "payments",
+    about: "Customers pay a deposit or the full price online, receipts are sent for you, and the money goes to your own bank account.",
+    features: ["Ask for a deposit when someone books", "Refund in one click", "Payouts to your bank account"],
+    manage: "Ariyes › Payments",
+    labels: {
+      site: "Pay your deposit",
+      siteNote: "Booked for Wed 2:30",
+      items: ["Deposit", "RM 50"],
+      action: "Pay RM 50",
+      app: "Payments",
+      rows: [
+        ["Mei Ling", "Deposit · RM 50", "Paid"],
+        ["Jason W.", "Invoice · RM 320", "Paid"],
+        ["Payout", "To your bank", "Tomorrow"],
+      ],
+    },
+  },
+  estimates: {
+    kind: "form",
+    about: "People with a bigger job in mind ask for a quote from your website. Every request lands in one list, so you can reply before they go elsewhere.",
+    features: ["Choose what people can ask a quote for", "Track each request from New to Accepted", "A reminder to follow up when a quote goes quiet"],
+    manage: "Ariyes › Estimates",
+    labels: {
+      site: "Ask for a quote",
+      siteNote: "We reply within one working day",
+      items: ["What you need", "Your name", "Phone or email"],
+      action: "Send request",
+      app: "Estimates",
+      rows: [
+        ["Nurul A.", "Company package", "New"],
+        ["Jason W.", "Monthly service", "Quote sent"],
+        ["Farah Z.", "One-off job", "Accepted"],
+      ],
+    },
+  },
+  reviews: {
+    kind: "reviews",
+    about: "Your real Google reviews show on your website, and customers are asked for one after they've been. Only real reviews are shown, never written for you.",
+    features: ["Pick which pages show reviews", "Turn the review request on or off", "Skip anyone who raised a complaint"],
+    manage: "Ariyes › Reviews",
+    labels: {
+      site: "4.8 from 126 Google reviews",
+      siteNote: "Real reviews from real customers",
+      items: ["“Quick, friendly and on time.”", "“Booked online in a minute.”"],
+      action: "Read all reviews",
+      app: "Reviews · Last 30 days",
+      rows: [
+        ["Request sent", "Aisyah R. · yesterday", "Waiting"],
+        ["New review", "★★★★★ Daniel T.", "Showing"],
+      ],
+    },
+  },
+  locations: {
+    kind: "locations",
+    about: "A page for each branch with its own hours. Customers pick the one nearest them, and bookings and messages go to the right place.",
+    features: ["Add branches with their own hours", "Send bookings to the right branch", "Show each branch on a map"],
+    manage: "Ariyes › Branches",
+    labels: {
+      site: "Choose a branch",
+      siteNote: "Pick the one nearest you",
+      items: ["George Town · Open now", "Bayan Lepas · Opens 9am"],
+      action: "Go here",
+      app: "Branches",
+      rows: [
+        ["George Town", "Mon–Sat, 9am – 6pm", "Open"],
+        ["Bayan Lepas", "Mon–Fri, 9am – 5pm", "Open"],
+      ],
+    },
+  },
+  crm: {
+    kind: "contacts",
+    about: "Everyone who gets in touch, from their first message to becoming a regular, in one place. See who's waiting on you, and follow up before they go quiet.",
+    features: ["See who to follow up today", "Move each enquiry through your own steps", "Notes and history for every customer"],
+    manage: "Ariyes › CRM",
+    labels: {
+      site: "Thanks, we'll be in touch",
+      siteNote: "After someone sends your contact form",
+      items: ["Hi Aisyah, thanks for your message. We'll get back to you today with the details."],
+      action: "Reply",
+      app: "Follow up today",
+      rows: [
+        ["Aisyah R.", "Asked about prices · today", "New"],
+        ["Daniel T.", "Quote sent · 4 days ago", "Follow up"],
+        ["Kumar S.", "Going ahead", "Won"],
+      ],
+    },
+  },
+  campaigns: {
+    kind: "contacts",
+    about: "Send a good-looking email to your customers, like a reminder that it's time to come back, or news about something new.",
+    features: ["Write it, or start from a ready-made one", "Choose who gets it", "See who opened it"],
+    manage: "Ariyes › Campaigns",
+    labels: {
+      site: "It's been a while",
+      siteNote: "An email from you",
+      items: ["Hi Aisyah, it's been six months. Book your next visit in a minute."],
+      action: "Book now",
+      app: "Campaigns",
+      rows: [
+        ["Six-month reminder", "Sent to 412", "48% opened"],
+        ["Holiday hours", "Draft", "—"],
+      ],
+    },
+  },
+  sequences: {
+    kind: "contacts",
+    about: "Follow-up emails that send themselves: a thank-you after a visit, tips a few days later, then a request for a review.",
+    features: ["A few messages, spaced out the way you choose", "Starts on its own after a booking or a sale", "Stops when someone replies"],
+    manage: "Ariyes › Sequences",
+    labels: {
+      site: "Thanks for coming in",
+      siteNote: "Sent the day after a visit",
+      items: ["Hi Daniel, thanks for visiting yesterday. Here's what to do next."],
+      action: "Read more",
+      app: "Sequences",
+      rows: [
+        ["After a visit", "3 messages · 212 people", "Running"],
+        ["New customer welcome", "4 messages · 128 people", "Running"],
+      ],
+    },
+  },
+  broadcasts: {
+    kind: "contacts",
+    about: "One short message to many people at once on WhatsApp or SMS, like a change of hours or a holiday closing.",
+    features: ["Choose who gets it", "Send now or schedule it", "Only to people who said yes to messages"],
+    manage: "Ariyes › Broadcasts",
+    labels: {
+      site: "We're closed on Friday",
+      siteNote: "A WhatsApp message from you",
+      items: ["Hi! We're closed this Friday for the holiday, and open as usual on Saturday."],
+      action: "Reply",
+      app: "Broadcasts",
+      rows: [
+        ["Holiday hours", "WhatsApp · 1,284 people", "Fri 9am"],
+        ["New service", "Email · 860 people", "1 Dec"],
+      ],
+    },
+  },
+  helpdesk: {
+    kind: "form",
+    about: "Questions and requests from your website become tickets your team can share, so each one is answered once and nothing waits too long.",
+    features: ["A help form on your website", "Assign tickets to your team", "See the oldest one waiting"],
+    manage: "Ariyes › Help Desk",
+    labels: {
+      site: "How can we help?",
+      siteNote: "We usually reply within a few hours",
+      items: ["Your question", "Your name", "Email"],
+      action: "Send",
+      app: "Open tickets",
+      rows: [
+        ["Kumar R.", "Wrong name on the invoice", "6h"],
+        ["Grace L.", "Can't reschedule online", "4h"],
+        ["Daniel T.", "Parking on weekends?", "35m"],
+      ],
+    },
+  },
+}
+
 /** a fallback for modules without their own showcase */
 export function showcaseOf(id: string, name: string, included: string[]): Showcase {
   return (
