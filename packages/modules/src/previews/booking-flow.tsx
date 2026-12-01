@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react"
 import { Bell, CalendarCheck, CalendarClock, Check, Mail } from "lucide-react"
 import { cn } from "@gogetspace/baseplate/cn"
-import type { Showcase } from "@/lib/playbooks/module-showcase"
+import type { Showcase } from "../showcase"
 import { dotted, Dot, capFirst } from "@gogetspace/baseplate"
 
 /**

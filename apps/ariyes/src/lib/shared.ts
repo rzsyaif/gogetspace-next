@@ -69,4 +69,6 @@ export const keys = {
   crm: (projectId: string) => `${projectId}:crm`,
   bookings: (projectId: string) => `${projectId}:booking-edits`,
   apptSettings: (projectId: string) => `${projectId}:appointment-settings`,
+  /** the add-ons on a project, including ones added in this session (the home screen and the app rail) */
+  installed: (projectId: string) => `${projectId}:installed`,
 }

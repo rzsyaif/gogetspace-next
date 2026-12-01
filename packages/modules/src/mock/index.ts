@@ -13,9 +13,10 @@ const PROJECTS: Project[] = [
     domain: "rahma-family-dental.get.space",
     plan: "Starter",
     installed: ["appointments", "payments", "crm", "campaigns", "reviews"],
+    kind: "dentist",
     currency: "RM",
   },
-  { id: "bakti-analisa", name: "Bakti Analisa Clinical Laboratory Penang", domain: "baktianalisa.my", plan: "Starter", installed: [], currency: "RM" },
+  { id: "bakti-analisa", name: "Bakti Analisa Clinical Laboratory Penang", domain: "baktianalisa.my", plan: "Starter", installed: [], currency: "RM", kind: "general" },
 ]
 
 const ME: Member = { name: "Aisyah Rahman", email: "aisyah@rahmadental.com", role: "Owner" }

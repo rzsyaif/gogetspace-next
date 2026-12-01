@@ -1,7 +1,8 @@
 @import "tailwindcss";
 @import "@gogetspace/baseplate/styles.css";
-/* Tailwind only scans this app by default; the Baseplate components live in the shared package */
+/* Tailwind only scans this app by default; the Baseplate components and the module previews live in shared packages */
 @source "../../../../packages/baseplate/src";
+@source "../../../../packages/modules/src";
 
 /* in-page links land below the floating nav */
 html {

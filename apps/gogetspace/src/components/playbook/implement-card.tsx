@@ -8,7 +8,7 @@ import type { Msg } from "@/lib/generation/state"
 import { moduleById } from "@/lib/playbooks/engine"
 import { useGen } from "@/components/generate/gen-provider"
 import { useEditorSiteMaybe } from "@/components/generate/editor-site"
-import { showcaseOf } from "@/lib/playbooks/module-showcase"
+import { showcaseOf } from "@gogetspace/modules"
 import { ariyesUrl } from "@/lib/ariyes"
 
 const STEP_MS = 1400

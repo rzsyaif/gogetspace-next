@@ -73,6 +73,8 @@ export interface CrmActivity {
 }
 
 export interface CrmSettings {
+  /** the owner has answered the first-run questions (a newly added CRM asks them first) */
+  setUp: boolean
   stages: CrmStage[]
   /** flag an open enquiry after this many days without activity */
   quietDays: number
@@ -112,6 +114,13 @@ export const STAGE_PRESETS: Record<"dentist" | "lawyer" | "general", CrmStage[]>
     { id: "won", name: "Won", kind: "won" },
     { id: "lost", name: "Lost", kind: "lost" },
   ],
+}
+
+/** how each preset's journey reads in the first-run question */
+export const STAGE_PRESET_LABELS: Record<keyof typeof STAGE_PRESETS, { title: string; for: string }> = {
+  dentist: { title: "A consultation, then a treatment plan", for: "Clinics and practices" },
+  lawyer: { title: "A consultation, then an engagement letter", for: "Law firms and consultants" },
+  general: { title: "A conversation, then a quote", for: "Most other businesses" },
 }
 
 /** reasons offered when an enquiry doesn't go ahead */

@@ -34,6 +34,8 @@ interface Crm {
   addNote: (clientId: string, text: string, enquiryId?: string) => void
   addLead: (lead: NewLead) => string
   saveSettings: (s: CrmSettings, message: string) => void
+  /** the first-run answers: saves them and opens the CRM */
+  finishSetup: (s: Omit<CrmSettings, "setUp">) => void
   /** the client whose details panel is open */
   openClient: string | null
   setOpenClient: (id: string | null) => void
@@ -152,6 +154,11 @@ export function CrmProvider({ project, children }: { project: Project; children:
       return cid
     },
     saveSettings: (s, message) => change((d) => ({ ...d, settings: s }), message),
+    finishSetup: (s) => {
+      if (!data) return
+      setData({ ...data, settings: { ...s, setUp: true } })
+      setToast({ message: "Your CRM is ready. Change any of this in Settings." })
+    },
     openClient,
     setOpenClient,
     openCompany,

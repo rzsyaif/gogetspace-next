@@ -8,6 +8,7 @@ import { Button, Drawer, DrawerContent, IconButton, Tooltip } from "@gogetspace/
 import { cn } from "@gogetspace/baseplate/cn"
 import { DEFAULT_TOOLS, toolById, type Project, type ToolId } from "@gogetspace/modules"
 import { ToolGlyph } from "./tool-icon"
+import { keys, useShared } from "@/lib/shared"
 
 /** the rail's order: the same as the home screen's default */
 const RAIL_ORDER: ToolId[] = ["appointments", "inbox", "payments", "crm", "contacts", "campaigns", "reviews", "estimates", "locations", "sequences", "broadcasts", "helpdesk", "todo", "drive"]
@@ -23,7 +24,8 @@ export interface AppLink {
 /** the project's apps in rail order: Home first, Settings last, each with whether it's the page being viewed */
 export function useAppLinks(project: Project): AppLink[] {
   const path = usePathname()
-  const have = new Set<ToolId>([...DEFAULT_TOOLS, ...project.installed])
+  const [installed] = useShared<ToolId[]>(keys.installed(project.id), () => project.installed)
+  const have = new Set<ToolId>([...DEFAULT_TOOLS, ...(installed ?? project.installed)])
   const at = (id: string) => path === `/${project.id}/${id}` || path.startsWith(`/${project.id}/${id}/`)
   return [
     { key: "home", href: `/${project.id}`, label: "Home", active: path === `/${project.id}`, icon: () => <House aria-hidden className="size-5" strokeWidth={1.75} /> },

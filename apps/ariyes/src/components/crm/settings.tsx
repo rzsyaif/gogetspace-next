@@ -42,7 +42,7 @@ function Section({ id, title, summary, dirty, canSave, cta, onSave, onDiscard, c
 }
 
 /** rename, reorder, add and remove stages; won and lost stay at the end and can only be renamed */
-function StagesEditor({ value, onChange, inUse }: { value: CrmStage[]; onChange: (v: CrmStage[]) => void; inUse: (id: string) => number }) {
+export function StagesEditor({ value, onChange, inUse }: { value: CrmStage[]; onChange: (v: CrmStage[]) => void; inUse: (id: string) => number }) {
   const open = value.filter((s) => s.kind === "open")
   const closed = value.filter((s) => s.kind !== "open")
   const setOpen = (list: CrmStage[]) => onChange([...list, ...closed])
