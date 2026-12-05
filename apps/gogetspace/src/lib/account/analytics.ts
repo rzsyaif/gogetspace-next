@@ -56,6 +56,7 @@ const BUTTONS: Record<string, SiteButton[]> = {
     { id: "b4", label: "Call the clinic", where: "Contact and Locations", counts: "calls" },
     { id: "b5", label: "Get directions", where: "Contact and Locations", counts: "visits" },
     { id: "b6", label: "Ask about braces", where: "Services and Prices", counts: "enquiries" },
+    { id: "b7", label: "Contact form", where: "Contact and Locations", counts: "enquiries" },
   ],
 }
 

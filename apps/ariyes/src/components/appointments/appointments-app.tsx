@@ -4,7 +4,8 @@ import { useEffect, useMemo, useState } from "react"
 import Link from "next/link"
 import { ArrowLeft, ArrowUpRight, CalendarClock, CalendarSync, Check, ChevronLeft, ChevronRight, ListChecks, Mail } from "lucide-react"
 import { Alert, Button, Dialog, DialogContent, IconButton, RadioCard, Select, Toast, dotted, Dot } from "@gogetspace/baseplate"
-import { HOURS_PRESETS, WEEKDAYS_SHORT, bookingRef, describeWeek, formatLength, formatTime, fromMinutes, toMinutes, type AppointmentSettings, type Booking, type BookingType, type Project, type WeekHours } from "@gogetspace/modules"
+import { analyticsHref } from "@/lib/links"
+import { HOURS_PRESETS, WEEKDAYS_SHORT, bookingRef, originButton, originChannel, describeWeek, formatLength, formatTime, fromMinutes, toMinutes, type AppointmentSettings, type Booking, type BookingType, type Project, type WeekHours } from "@gogetspace/modules"
 import { keys, useShared } from "@/lib/shared"
 import { crmClientByName, crmData, logToCrm } from "@/lib/crm-link"
 import { schedule, type Edits } from "./schedule"
@@ -274,6 +275,17 @@ function BookingBody({ b, crmOf, freeDays, freeSlots, onClose, onConfirm, onCanc
           </div>
         ))}
       </dl>
+      <div className="flex flex-col gap-1">
+        <span className="type-caption text-fg-tertiary">How they booked</span>
+        {b.origin ? (
+          <p className="type-body-md text-fg-primary">
+            On your website, through {originChannel(b.origin)}
+            <span className="block type-body-sm text-fg-secondary">Used {originButton(b.origin)}</span>
+          </p>
+        ) : (
+          <p className="type-body-md text-fg-primary">Added by your team</p>
+        )}
+      </div>
       {crm && (
         <div className="flex items-center justify-between gap-3 rounded-md border border-line-default px-4 py-3">
           <div className="flex min-w-0 flex-col gap-0.5">
@@ -382,6 +394,7 @@ export function AppointmentsApp({ project, initial }: { project: Project; initia
   const panel = (
     <SettingsPanel
       value={settings}
+      analyticsUrl={analyticsHref(project.id)}
       onSave={(next, message) => {
         const before = settings
         setSettings(next)

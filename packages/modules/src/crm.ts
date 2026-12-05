@@ -6,6 +6,8 @@
  * - **activity** is the history with a client: the enquiry, bookings, notes, calls, emails, stage changes
  */
 
+import type { WebsiteOrigin } from "./origin"
+
 export type StageKind = "open" | "won" | "lost"
 
 export interface CrmStage {
@@ -58,6 +60,8 @@ export interface CrmEnquiry {
   /** when it was won or lost (ISO date-time) */
   closedAt?: string
   lostReason?: string
+  /** for an enquiry or booking made on the website: how they got there and what they used */
+  origin?: WebsiteOrigin
 }
 
 export type ActivityKind = "enquiry" | "booking" | "note" | "call" | "email" | "stage"

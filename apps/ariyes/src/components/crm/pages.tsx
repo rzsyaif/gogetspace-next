@@ -4,13 +4,14 @@ import { useState } from "react"
 import Link from "next/link"
 import { ArrowRight, Search } from "lucide-react"
 import { Avatar, Button, Chip, Drawer, DrawerContent, Input, Table, TableBody, TableCell, TableEmpty, TableHead, TableHeaderCell, TableRow, buttonVariants, dotted, Dot, capFirst } from "@gogetspace/baseplate"
-import { SOURCES, ago, followUps, formatMoney, isOpen, type CrmClient, type CrmData } from "@gogetspace/modules"
+import { SOURCES, ago, channelLabel, followUps, formatMoney, isOpen, type CrmClient, type CrmData } from "@gogetspace/modules"
 import { cn } from "@gogetspace/baseplate/cn"
 import { useCrm } from "./crm-store"
 import { CrmBody, CrmHeader } from "./crm-shell"
 import { FollowUps } from "./follow-ups"
 import { Board } from "./board"
 import { Section, StageLabel, StatsStrip, Value } from "./bits"
+import { FromWebsite } from "./website"
 
 /** a client's most recent activity time */
 const lastActivity = (d: CrmData, id: string) => d.activity.filter((a) => a.clientId === id).reduce((m, a) => (a.at > m ? a.at : m), "")
@@ -55,6 +56,8 @@ export function CrmHome() {
             <StatsStrip className="mb-1" />
             <Board height={380} />
           </Section>
+
+          <FromWebsite />
 
           <div className={cn("grid gap-10", companies.length && "lg:grid-cols-2")}>
             <Section
@@ -228,7 +231,12 @@ export function ClientsPage() {
                       <TableCell>{e ? <StageLabel d={data} stageId={e.stageId} /> : "—"}</TableCell>
                       <TableCell align="right">{e ? <Value e={e} /> : "—"}</TableCell>
                       <TableCell className="text-fg-secondary">{ago(lastActivity(data, c.id), now)}</TableCell>
-                      <TableCell className="text-fg-secondary max-xl:hidden">{SOURCES.find((s) => s.id === c.source)?.label}</TableCell>
+                      <TableCell className="text-fg-secondary max-xl:hidden">
+                        <span className="flex flex-col">
+                          {SOURCES.find((s) => s.id === c.source)?.label}
+                          {e?.origin && <span className="type-caption text-fg-tertiary">{channelLabel(e.origin.channel)}</span>}
+                        </span>
+                      </TableCell>
                       <TableCell align="right">
                         <button
                           type="button"

@@ -105,7 +105,7 @@ const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b)
  * the booking page. Each section edits a draft and applies it with its own button, so half-finished edits never reach
  * the calendar or the booking page. A real app saves on that button.
  */
-export function SettingsPanel({ value, onSave }: { value: AppointmentSettings; onSave: (next: AppointmentSettings, message: string) => void }) {
+export function SettingsPanel({ value, onSave, analyticsUrl }: { value: AppointmentSettings; onSave: (next: AppointmentSettings, message: string) => void; analyticsUrl: string }) {
   const [open, setOpen] = useState<string>("")
   // drafts survive closing a section, so switching sections doesn't lose edits
   const [hours, setHours] = useState<WeekHours>(value.hours ?? HOURS_PRESETS[0].week)
@@ -210,7 +210,13 @@ export function SettingsPanel({ value, onSave }: { value: AppointmentSettings; o
       <Section id="page" title="Booking page" summary={value.bookingUrl.replace(/^https?:\/\//, "")}>
         <p className="type-body-sm text-fg-secondary">On your website. Share it anywhere people can find you.</p>
         <CopyField label="Booking page link" value={value.bookingUrl} />
-        <div className="flex justify-end">
+        <p className="type-body-sm text-fg-secondary">
+          Each booking made here remembers how the person found your website. You see it on the booking, and your website&apos;s Analytics counts it as a booking.
+        </p>
+        <div className="flex flex-wrap justify-end gap-2">
+          <Button size="sm" variant="ghost" trailingIcon={<ArrowUpRight />} asChild>
+            <a href={analyticsUrl}>Website analytics</a>
+          </Button>
           <Button size="sm" variant="secondary" trailingIcon={<ArrowUpRight />} asChild>
             <a href={value.bookingUrl} target="_blank" rel="noreferrer">
               Open booking page
