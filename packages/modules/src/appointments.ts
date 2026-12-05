@@ -4,6 +4,8 @@
  * types from the services, slot length, reminders). Ariyes is where the owner sees and changes it.
  */
 
+import type { WebsiteOrigin } from "./origin"
+
 /** a block of bookable time in a day, 24h "HH:MM" */
 export interface Shift {
   start: string
@@ -139,6 +141,8 @@ export interface Booking {
   name: string
   type: string
   status: "confirmed" | "pending"
+  /** booked on the website (and how they got there); missing when the practice added it */
+  origin?: WebsiteOrigin
 }
 
 /** a booking type's length for people: "30 min", "1 h", "1 h 30 min" */

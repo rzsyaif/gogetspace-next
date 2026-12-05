@@ -20,9 +20,9 @@ import { ThemeToggle } from "@gogetspace/baseplate/theme"
 import type { Member, Project } from "@gogetspace/modules"
 import { cn } from "@gogetspace/baseplate/cn"
 import { useAppLinks } from "./app-shell"
+// where "Build another website" goes: the GoGetSpace app
+import { GOGETSPACE_URL } from "@/lib/links"
 
-/** where "Build another website" goes: the GoGetSpace app */
-const GOGETSPACE_URL = process.env.NEXT_PUBLIC_GOGETSPACE_URL ?? "http://localhost:3000"
 
 /** a project's initials, standing in for its site's favicon */
 function ProjectMark({ name }: { name: string }) {

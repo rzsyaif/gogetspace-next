@@ -4,6 +4,7 @@
  */
 import type { Member, Project } from "../project"
 import type { HomeLayout, Peeks } from "../peeks"
+import { bookingOrigin, isOnline } from "./origin"
 import { HOURS_PRESETS, fromMinutes, toMinutes, type AppointmentSettings, type Booking, type BookingType, type WeekHours } from "../appointments"
 
 const PROJECTS: Project[] = [
@@ -267,7 +268,9 @@ export function weekBookings(projectId: string, monday: Date, hours: WeekHours |
     if (date === todayIso && hours[i].length) {
       TODAY_RAHMA.forEach((b, k) => {
         const t = DENTAL_TYPES.find((x) => x.name === b.type)!
-        out.push({ id: `${date}-${k}`, date, start: b.start, minutes: t.minutes, name: b.name, type: t.name, status: k === 4 ? "pending" : "confirmed" })
+        const id = `${date}-${k}`
+        const status = k === 4 ? "pending" : "confirmed"
+        out.push({ id, date, start: b.start, minutes: t.minutes, name: b.name, type: t.name, status, origin: isOnline(id, status === "pending") ? bookingOrigin(id) : undefined })
       })
       continue
     }
@@ -285,7 +288,11 @@ export function weekBookings(projectId: string, monday: Date, hours: WeekHours |
       while (t < end) {
         const type = DENTAL_TYPES[Math.floor(rand() * DENTAL_TYPES.length)]
         if (t + type.minutes <= end && rand() < 0.5) {
-          out.push({ id: `${date}-${t}`, date, start: fromMinutes(t), minutes: type.minutes, name: NAMES[Math.floor(rand() * NAMES.length)], type: type.name, status: rand() < 0.15 ? "pending" : "confirmed" })
+          const id = `${date}-${t}`
+          // same draw order as before (name, then status), so the calendar stays the same
+          const name = NAMES[Math.floor(rand() * NAMES.length)]
+          const status = rand() < 0.15 ? "pending" : "confirmed"
+          out.push({ id, date, start: fromMinutes(t), minutes: type.minutes, name, type: type.name, status, origin: isOnline(id, status === "pending") ? bookingOrigin(id) : undefined })
           t += type.minutes
         } else t += 30
       }
@@ -294,3 +301,4 @@ export function weekBookings(projectId: string, monday: Date, hours: WeekHours |
   return out
 }
 export { getCrm } from "./crm"
+export { bookingOrigin } from "./origin"
