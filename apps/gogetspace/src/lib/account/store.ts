@@ -3,6 +3,7 @@
 import { useSyncExternalStore } from "react"
 import type { Plan } from "@/lib/plans"
 import { planInfo } from "@/lib/plans"
+import type { SiteAnalytics } from "./analytics"
 import { ENQUIRIES, INVOICES, OWNED_DOMAINS, SITES, type EnquiryStatus, type Invoice, type OwnedDomain, type Site } from "./data"
 
 /**
@@ -16,6 +17,8 @@ export interface AccountState {
   domains: OwnedDomain[]
   enquiryStatus: Record<string, EnquiryStatus>
   invoices: Invoice[]
+  /** per website: the goal the owner confirmed and the tools they connected (absent until confirmed) */
+  analytics?: Record<string, SiteAnalytics>
 }
 
 const KEY = "gogetspace-account"
@@ -163,6 +166,26 @@ export const accountActions = {
       domains: s.domains.map((d) => (d.siteId === siteId ? { ...d, siteId: null } : d)),
       sites: s.sites.map((x) => (x.id === siteId ? { ...x, domain: null } : x)),
     })
+  },
+  /** the owner confirmed what they want more of; the dashboard is built from it */
+  setAnalytics(siteId: string, next: Omit<SiteAnalytics, "connected">) {
+    const s = read()
+    const prev = s.analytics?.[siteId]
+    write({ ...s, analytics: { ...s.analytics, [siteId]: { ...next, connected: prev?.connected ?? {} } } })
+  },
+  connectTool(siteId: string, tool: string, account: string) {
+    const s = read()
+    const prev = s.analytics?.[siteId]
+    if (!prev) return
+    write({ ...s, analytics: { ...s.analytics, [siteId]: { ...prev, connected: { ...prev.connected, [tool]: account } } } })
+  },
+  disconnectTool(siteId: string, tool: string) {
+    const s = read()
+    const prev = s.analytics?.[siteId]
+    if (!prev) return
+    const connected = { ...prev.connected }
+    delete connected[tool]
+    write({ ...s, analytics: { ...s.analytics, [siteId]: { ...prev, connected } } })
   },
   reset() {
     write(SEED)
