@@ -19,10 +19,11 @@ import type { Tab } from "./workspace"
 /** The editor's full-width tabs: Analytics, Plan and Modules for the open website. */
 export function SitePanel({ tab, onTab }: { tab: Tab; onTab: (t: Tab) => void }) {
   const { site, plan, setPlan, usage, billing, modules } = useEditorSite()
+  const nav = useEditorNav()
   const addons = modules?.list.map((m) => ({ id: m.id, name: moduleById(m.id).name, price: moduleById(m.id).price, status: m.status }))
   return (
     <PanelPage>
-      {tab === "analytics" && <AnalyticsPanel site={site} plan={plan} onUpgrade={() => onTab("plan")} />}
+      {tab === "analytics" && <AnalyticsPanel site={site} plan={plan} onUpgrade={() => onTab("plan")} onPublish={nav.publish} onFinish={() => nav.goTo("agent")} onAddModule={() => onTab("modules")} />}
       {tab === "plan" && <PlanPanel siteName={site.name} plan={plan} usage={usage} billing={billing} onChange={setPlan} onManageDomain={() => onTab("domain")} addons={addons} onManageAddons={() => onTab("modules")} />}
       {tab === "modules" && <ModulesPage />}
     </PanelPage>
