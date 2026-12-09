@@ -1,9 +1,9 @@
 "use client"
 
 import { useState } from "react"
-import { ArrowRightLeft, CalendarPlus, Flag, Mail, MessageSquareText, Phone, PhoneCall, Send, Sparkles } from "lucide-react"
+import { ArrowRightLeft, CalendarPlus, Flag, Globe, Mail, MessageSquareText, Phone, PhoneCall, Send, Sparkles } from "lucide-react"
 import { Avatar, Button, Drawer, DrawerContent, Field, Input, Select, Textarea, buttonVariants, dotted, Dot } from "@gogetspace/baseplate"
-import { LOST_REASONS, SOURCES, ago, isoDay, stageOf, type ActivityKind, type CrmEnquiry } from "@gogetspace/modules"
+import { LOST_REASONS, SOURCES, ago, channelLabel, originButton, originChannel, isoDay, stageOf, type ActivityKind, type CrmEnquiry } from "@gogetspace/modules"
 import { cn } from "@gogetspace/baseplate/cn"
 import { useCrm } from "./crm-store"
 import { ClientAppointments } from "./client-appointments"
@@ -37,6 +37,16 @@ function EnquiryCard({ e }: { e: CrmEnquiry }) {
         <p className="min-w-0 type-label-lg text-fg-primary">{e.title}</p>
         <Value e={e} className="shrink-0 type-label-md text-fg-primary" />
       </div>
+
+      {e.origin && (
+        <p className="-mt-1 flex items-start gap-2 type-body-sm text-fg-secondary">
+          <Globe aria-hidden className="mt-0.5 size-4 shrink-0 text-fg-tertiary" />
+          <span>
+            Found you through {originChannel(e.origin)}
+            <span className="block text-fg-tertiary">Used {originButton(e.origin)}</span>
+          </span>
+        </p>
+      )}
 
       <div className="flex flex-col gap-2">
         <span className="type-caption text-fg-tertiary">Stage</span>
@@ -120,6 +130,8 @@ export function ClientPanel() {
   const c = data && openClient ? data.clients.find((x) => x.id === openClient) : null
   const company = c?.companyId ? data!.companies.find((x) => x.id === c.companyId) : null
   const enquiries = c ? data!.enquiries.filter((e) => e.clientId === c.id) : []
+  // the first website enquiry is how they found you
+  const web = enquiries.find((e) => e.origin)?.origin
   const history = c ? data!.activity.filter((a) => a.clientId === c.id).sort((a, b) => (a.at < b.at ? 1 : -1)) : []
 
   return (
@@ -143,7 +155,9 @@ export function ClientPanel() {
                 <span className="truncate type-h5 text-fg-primary">{c.name}</span>
                 <span className="truncate type-body-sm text-fg-secondary">
                   {dotted(company ? `${company.name} · ` : "")}
-                  {SOURCES.find((s) => s.id === c.source)?.label}<Dot />Since {new Date(c.createdAt).toLocaleDateString("en-GB", { day: "numeric", month: "short" })}
+                  {SOURCES.find((s) => s.id === c.source)?.label}
+                  {web && <><Dot />{channelLabel(web.channel)}</>}
+                  <Dot />Since {new Date(c.createdAt).toLocaleDateString("en-GB", { day: "numeric", month: "short" })}
                 </span>
               </div>
             </div>
